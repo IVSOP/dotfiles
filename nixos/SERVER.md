@@ -14,10 +14,10 @@ enabling Lanzaboote in Nix does not itself enable firmware enforcement.
 and [dotfile links](modules/dotfiles.nix) used by the desktop and laptop. These
 share the CLI packages, Git configuration,
 Zsh/SSH agent, development packages (including stable/nightly Rust, cross targets,
-Solana/Anchor, VS Code extensions, Android/Unity tools, and database tools),
-tmpfs `/tmp`, swappiness `1`, and a `100M` journal limit. Graphical development
-applications are installed to keep the toolsets identical; no desktop session is
-enabled on the server.
+Solana/Anchor, Android tools, and database tools), tmpfs `/tmp`, swappiness `1`,
+and a `100M` journal limit. Git uses Neovim on the server. The workstation profile
+adds VS Code and its extensions, T3 Code, Unity Hub, and Hyprland plugin build
+dependencies.
 
 Docker, SSH, Tailscale, NetworkManager, and Bluetooth start at boot. NetworkManager
 provides `nmcli`/`nmtui`; BlueZ provides `bluetoothctl`. Sleep targets are disabled.

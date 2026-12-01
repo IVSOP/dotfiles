@@ -9,6 +9,9 @@
     inputs.steam-controller-status.nixosModules.default
   ];
 
+  nixpkgs.overlays = [ inputs.nix4vscode.overlays.default ];
+  programs.git.config.core.editor = "code --wait";
+
   # ── System packages ──────────────────────────────────────────────────
   environment.systemPackages = with pkgs; [
     # ─ Hyprland ecosystem ─
@@ -67,6 +70,66 @@
     mediainfo
     imagemagick
     qpwgraph
+
+    # ─ Development ─
+    t3code
+    unityhub
+    (vscode-with-extensions.override {
+      vscodeExtensions = pkgs.nix4vscode.forVscode [
+        "anthropic.claude-code"
+        "astro-build.astro-vscode"
+        "dtoplak.vscode-glsllint"
+        "expertlsp.expert"
+        "fwcd.kotlin"
+        "ianandhum.protobuf-support"
+        "ivsop.iana"
+        "jeff-hykin.polacode-2019"
+        "jgclark.vscode-todo-highlight"
+        "llvm-vs-code-extensions.vscode-clangd"
+        "ms-dotnettools.csdevkit"
+        "ms-dotnettools.csharp"
+        "ms-dotnettools.vscode-dotnet-runtime"
+        "ms-python.debugpy"
+        "ms-python.python"
+        "ms-python.vscode-pylance"
+        "ms-python.vscode-python-envs"
+        "ms-toolsai.jupyter"
+        "ms-toolsai.jupyter-keymap"
+        "ms-toolsai.jupyter-renderers"
+        "ms-toolsai.vscode-jupyter-cell-tags"
+        "ms-toolsai.vscode-jupyter-slideshow"
+        "ms-vscode.hexeditor"
+        "ms-vsliveshare.vsliveshare"
+        "myriad-dreamin.tinymist"
+        "naumovs.color-highlight"
+        "pgourlain.erlang"
+        "polymeilex.wgsl"
+        "raczzalan.webgl-glsl-editor"
+        "redhat.java"
+        "redhat.vscode-xml"
+        "rickynormandeau.mariana-pro"
+        "rust-lang.rust-analyzer"
+        "slevesque.shader"
+        "streetsidesoftware.code-spell-checker"
+        "svelte.svelte-vscode"
+        "tamasfe.even-better-toml"
+        "tomoki1207.pdf"
+        "vadimcn.vscode-lldb"
+        "visualstudiotoolsforunity.vstuc"
+        "vscjava.vscode-gradle"
+        "vscjava.vscode-maven"
+        "wakatime.vscode-wakatime"
+      ];
+    })
+
+    # ─ Hyprland plugin build deps ─
+    hyprland.dev
+    pixman
+    libdrm
+    pango
+    libinput
+    wayland
+    libxkbcommon
 
     # ─ Apps ─
     dbeaver-bin

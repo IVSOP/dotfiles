@@ -141,7 +141,7 @@
         email = "ivan.ribeiro09s@gmail.com";
       };
       core = {
-        editor = "code --wait";
+        editor = lib.mkDefault "nvim";
         pager = "bat";
       };
       interactive.diffFilter = "delta --color-only";
