@@ -89,6 +89,8 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.config({
     xwayland = {
+        -- Let Xvfb's display allocator see that the Xwayland display is in use.
+        create_abstract_socket = true,
         use_nearest_neighbor = false,
     },
 })
