@@ -17,6 +17,7 @@ in
     (import ../../modules/docker-credentials.nix { backend = "pass"; })
     ./hardware-configuration.nix
     ./fan.nix
+    ./traefik-recover.nix
   ];
 
   networking.hostName = lib.mkDefault "server";
