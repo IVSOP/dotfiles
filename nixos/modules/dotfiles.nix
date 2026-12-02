@@ -45,15 +45,15 @@ let
     "wireplumber"
   ];
 
-  # Herdr saves settings and layout choices through links. L preserves any
-  # pre-existing local file when setting up a machine for the first time.
-  herdrLinks = [
-    "settings.json"
-    "keys.json"
-    "layouts/Custom.json"
-    "layouts/Custom.svg"
-    "layouts/.state/Custom.json"
-    "themes/iana.json"
+  # Only create these links when the app has no file at the path yet.
+  configLinksIfMissing = [
+    "Code/User/settings.json"
+    "herdr-app/settings.json"
+    "herdr-app/keys.json"
+    "herdr-app/layouts/Custom.json"
+    "herdr-app/layouts/Custom.svg"
+    "herdr-app/layouts/.state/Custom.json"
+    "herdr-app/themes/iana.json"
   ];
 
   # ~/<n> -> ~/dotfiles/home_dotfiles/<n>
@@ -98,6 +98,8 @@ in
     [
       (dir "${home}/.cache" "0700")
       (dir "${home}/.config" "0755")
+      (dir "${home}/.config/Code" "0700")
+      (dir "${home}/.config/Code/User" "0755")
       (dir "${home}/.config/herdr-app" "0700")
       (dir "${home}/.config/herdr-app/layouts" "0755")
       (dir "${home}/.config/herdr-app/layouts/.state" "0755")
@@ -110,7 +112,7 @@ in
       "L ${home}/.oh-my-zsh - ${user} users - /etc/oh-my-zsh"
     ]
     ++ map (n: link "${home}/.config/${n}" "${dots}/${n}") configLinks
-    ++ map (n: "L ${home}/.config/herdr-app/${n} - ${user} users - ${dots}/herdr-app/${n}") herdrLinks
+    ++ map (n: "L ${home}/.config/${n} - ${user} users - ${dots}/${n}") configLinksIfMissing
     ++ map (n: link "${home}/${n}" "${dots}/home_dotfiles/${n}") (homeLinks ++ nestedLinks)
     ++ builtins.attrValues (builtins.mapAttrs link extraLinks);
 }
