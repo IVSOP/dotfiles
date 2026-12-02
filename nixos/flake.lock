@@ -81,11 +81,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796232219,
-        "narHash": "sha256-c3uMUIuCIR8ckNvJG3QxA/S5maB5q+EfMYP+nL7J6C4=",
+        "lastModified": 1796232942,
+        "narHash": "sha256-sz+UxwWVlFNciP83REj+5ugwCYKDVANStrWdNu+Cp6o=",
         "ref": "master",
-        "rev": "6b0c6293a19ae27c7aed059b653436fcc66155e4",
-        "revCount": 3,
+        "rev": "64a63e575b5541d2cc0a88072a0934bfb591a034",
+        "revCount": 4,
         "type": "git",
         "url": "https://github.com/IVSOP/herdr-mods.git"
       },
