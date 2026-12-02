@@ -8,7 +8,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     herdr-mods = {
-      url = "git+https://github.com/IVSOP/herdr-mods.git?ref=main";
+      url = "git+https://github.com/IVSOP/herdr-mods.git?ref=master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     steam-controller-status = {
