@@ -81,18 +81,18 @@
         ]
       },
       "locked": {
-        "lastModified": 1796158853,
-        "narHash": "sha256-TI7w1xOfq1OoiKmuCFi023vJz2Zp1uPcRYrNY0ww340=",
-        "ref": "codex/herdr-mods-nix",
-        "rev": "77ceecc71892ddab068bb83666ecc6e41ad6315e",
-        "revCount": 63,
+        "lastModified": 1796221563,
+        "narHash": "sha256-JDIApwJNMMiGNEIw0GOiDHaMRgdLukp93BAd8792nPU=",
+        "ref": "main",
+        "rev": "f51c0857017b1fb1282b10af09b8086a105ea061",
+        "revCount": 1,
         "type": "git",
-        "url": "ssh://git@github.com/ruilopesm/herdr-mods.git"
+        "url": "https://github.com/IVSOP/herdr-mods.git"
       },
       "original": {
-        "ref": "codex/herdr-mods-nix",
+        "ref": "main",
         "type": "git",
-        "url": "ssh://git@github.com/ruilopesm/herdr-mods.git"
+        "url": "https://github.com/IVSOP/herdr-mods.git"
       }
     },
     "hy3": {

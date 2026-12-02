@@ -3,6 +3,7 @@
 
 let
   pins = import ../pins.nix;
+  mingw = pkgs.pkgsCross.mingw-msvcrt-x86_64;
 
   # Keep the profiler compatible with 0.13.1 clients, even after nixpkgs updates.
   # Use native Wayland under Hyprland and GTK for open/save dialogs.
@@ -47,9 +48,9 @@ in
 
   # Linker + libpthread search path for the x86_64-pc-windows-gnu target.
   environment.variables.CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER =
-    "${pkgs.pkgsCross.mingwW64.stdenv.cc}/bin/x86_64-w64-mingw32-gcc";
+    "${mingw.stdenv.cc}/bin/x86_64-w64-mingw32-gcc";
   environment.variables.CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUSTFLAGS =
-    "-L ${pkgs.pkgsCross.mingwW64.windows.pthreads}/lib";
+    "-L ${mingw.windows.pthreads}/lib";
   # cargo-examples / wasm-server-runner are not in nixpkgs; `cargo install` them.
   environment.sessionVariables.PATH = [ "$HOME/.cargo/bin" ];
 
@@ -94,7 +95,7 @@ in
     wasm-bindgen-cli
     wasm-pack
     cargo-ndk                      # wires the NDK linker for android targets
-    pkgsCross.mingwW64.stdenv.cc   # x86_64-w64-mingw32-gcc, linker for windows-gnu
+    mingw.stdenv.cc                 # x86_64-w64-mingw32-gcc, linker for windows-gnu
     nodejs
     yarn                           # anchor test runner shells out to yarn
     maven
