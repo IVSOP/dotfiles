@@ -6,5 +6,9 @@
   "font_ligatures": false,
   "minimum_contrast": 1,
   "appearance": "dark",
-  "core": "/run/current-system/sw/bin/hc"
+  "core": "/run/current-system/sw/bin/hc",
+  "theme": {
+    "light": "paper",
+    "dark": "iana"
+  }
 }

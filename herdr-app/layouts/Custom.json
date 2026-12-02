@@ -111,7 +111,7 @@
                   },
                   "focus": {
                     "width": 1,
-                    "color": "ring"
+                    "color": "accent"
                   },
                   "radius": 10,
                   "gap": 8,
