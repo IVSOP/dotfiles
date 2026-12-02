@@ -120,6 +120,7 @@
     nethogs
     lazygit
     lazydocker
+    herdr-core
     claude-code
     codex
     yazi

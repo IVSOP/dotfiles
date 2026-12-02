@@ -16,8 +16,8 @@ share the CLI packages, Git configuration,
 Zsh/SSH agent, development packages (including stable/nightly Rust, cross targets,
 Solana/Anchor, Android tools, and database tools), tmpfs `/tmp`, swappiness `1`,
 and a `100M` journal limit. Git uses Neovim on the server. The workstation profile
-adds VS Code and its extensions, T3 Code, Unity Hub, and Hyprland plugin build
-dependencies.
+adds VS Code and its extensions, Herdr Desktop, Unity Hub, and Hyprland plugin
+build dependencies.
 
 Docker, SSH, Tailscale, NetworkManager, and Bluetooth start at boot. NetworkManager
 provides `nmcli`/`nmtui`; BlueZ provides `bluetoothctl`. Sleep targets are disabled.

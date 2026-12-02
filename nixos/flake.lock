@@ -35,6 +35,28 @@
         "type": "github"
       }
     },
+    "crit": {
+      "inputs": {
+        "nixpkgs": [
+          "herdr-mods",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795178295,
+        "narHash": "sha256-xZjjj/1Ezny4o2nqLConxtGkVcGCG+zKQkMx+/r8pvc=",
+        "owner": "tomasz-tomczyk",
+        "repo": "crit",
+        "rev": "f28f95bea6aa3a37e1a05ca0293a35a474ce93a3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tomasz-tomczyk",
+        "ref": "v0.24.0",
+        "repo": "crit",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -49,6 +71,28 @@
         "owner": "NixOS",
         "repo": "flake-compat",
         "type": "github"
+      }
+    },
+    "herdr-mods": {
+      "inputs": {
+        "crit": "crit",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796158853,
+        "narHash": "sha256-TI7w1xOfq1OoiKmuCFi023vJz2Zp1uPcRYrNY0ww340=",
+        "ref": "codex/herdr-mods-nix",
+        "rev": "77ceecc71892ddab068bb83666ecc6e41ad6315e",
+        "revCount": 63,
+        "type": "git",
+        "url": "ssh://git@github.com/ruilopesm/herdr-mods.git"
+      },
+      "original": {
+        "ref": "codex/herdr-mods-nix",
+        "type": "git",
+        "url": "ssh://git@github.com/ruilopesm/herdr-mods.git"
       }
     },
     "hy3": {
@@ -217,6 +261,7 @@
     "root": {
       "inputs": {
         "backup-parser": "backup-parser",
+        "herdr-mods": "herdr-mods",
         "hy3": "hy3",
         "lanzaboote": "lanzaboote",
         "nix4vscode": "nix4vscode",

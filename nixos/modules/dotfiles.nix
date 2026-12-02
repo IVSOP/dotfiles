@@ -45,6 +45,17 @@ let
     "wireplumber"
   ];
 
+  # Herdr saves settings and layout choices through links. L preserves any
+  # pre-existing local file when setting up a machine for the first time.
+  herdrLinks = [
+    "settings.json"
+    "keys.json"
+    "layouts/Custom.json"
+    "layouts/Custom.svg"
+    "layouts/.state/Custom.json"
+    "themes/iana.json"
+  ];
+
   # ~/<n> -> ~/dotfiles/home_dotfiles/<n>
   homeLinks = [
     ".bash_aliases"
@@ -87,6 +98,10 @@ in
     [
       (dir "${home}/.cache" "0700")
       (dir "${home}/.config" "0755")
+      (dir "${home}/.config/herdr-app" "0700")
+      (dir "${home}/.config/herdr-app/layouts" "0755")
+      (dir "${home}/.config/herdr-app/layouts/.state" "0755")
+      (dir "${home}/.config/herdr-app/themes" "0755")
       (dir "${home}/.ssh" "0700")
       (dir "${home}/.local" "0755")
       (dir "${home}/.local/share" "0755")
@@ -95,6 +110,7 @@ in
       "L ${home}/.oh-my-zsh - ${user} users - /etc/oh-my-zsh"
     ]
     ++ map (n: link "${home}/.config/${n}" "${dots}/${n}") configLinks
+    ++ map (n: "L ${home}/.config/herdr-app/${n} - ${user} users - ${dots}/herdr-app/${n}") herdrLinks
     ++ map (n: link "${home}/${n}" "${dots}/home_dotfiles/${n}") (homeLinks ++ nestedLinks)
     ++ builtins.attrValues (builtins.mapAttrs link extraLinks);
 }

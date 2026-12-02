@@ -72,7 +72,7 @@
     qpwgraph
 
     # ─ Development ─
-    t3code
+    herdr-desktop
     unityhub
     (vscode-with-extensions.override {
       vscodeExtensions = pkgs.nix4vscode.forVscode [

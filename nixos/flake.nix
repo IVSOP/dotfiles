@@ -7,6 +7,10 @@
       url = "github:IVSOP/backup_parser";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    herdr-mods = {
+      url = "git+ssh://git@github.com/ruilopesm/herdr-mods.git?ref=codex/herdr-mods-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     steam-controller-status = {
       url = "github:IVSOP/steam_controller_status";
       inputs.nixpkgs.follows = "nixpkgs";
