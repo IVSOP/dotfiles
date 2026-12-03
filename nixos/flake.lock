@@ -270,6 +270,7 @@
       },
       "original": {
         "owner": "IVSOP",
+        "ref": "main",
         "repo": "Rofi-Themer",
         "type": "github"
       }

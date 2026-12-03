@@ -2,7 +2,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     rofi-themer = {
-      url = "github:IVSOP/Rofi-Themer";
+      url = "github:IVSOP/Rofi-Themer/main";
       flake = false;
     };
     # Codex releases reach master before nixos-unstable; update this normally.
