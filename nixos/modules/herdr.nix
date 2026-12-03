@@ -2,15 +2,17 @@
 
 let
   source = inputs.herdr-mods;
-  mods = source.packages.${pkgs.stdenv.hostPlatform.system};
+  packages = source.packages.${pkgs.stdenv.hostPlatform.system};
 in
 {
   imports = [ source.nixosModules.herdr-mods ];
 
+  environment.systemPackages = [ packages.crit-iana ];
+
   programs.herdr-desktop = {
     modUser = "ivsopi3";
     mods = {
-      inherit (mods)
+      inherit (packages)
         agents-space-names
         better-file-preview
         better-files

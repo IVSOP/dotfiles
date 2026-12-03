@@ -7,11 +7,15 @@
 #
 # Symlinks (not copies) on purpose: editing ~/.config/hypr/hyprland.conf edits
 # the repo, no rebuild needed. Nix only owns the wiring, not the contents.
-{ pkgs, ... }:
+{ inputs, lib, pkgs, ... }:
 let
   user = "ivsopi3";
   home = "/home/${user}";
   dots = "${home}/dotfiles";
+  ianaConfig = "${home}/.config/herdr-app/themes/iana.json";
+  ianaDotfile = "${dots}/herdr-app/themes/iana.json";
+  ianaEtc = "/etc/herdr-app/themes/iana.json";
+  ianaSource = "${inputs.herdr-mods}/iana-herdr/themes/iana.json";
 
   # .zshrc sources this path and expects fzf-tab under custom/plugins.
   ohMyZsh = pkgs.runCommand "oh-my-zsh-with-fzf-tab" { } ''
@@ -53,7 +57,6 @@ let
     "herdr-app/layouts/Custom.json"
     "herdr-app/layouts/Custom.svg"
     "herdr-app/layouts/.state/Custom.json"
-    "herdr-app/themes/iana.json"
   ];
 
   # ~/<n> -> ~/dotfiles/home_dotfiles/<n>
@@ -92,6 +95,18 @@ in
 {
   # Stable target follows rebuilds while the home link preserves manual installs.
   environment.etc."oh-my-zsh".source = ohMyZsh;
+  environment.etc."herdr-app/themes/iana.json".source = ianaSource;
+
+  # Migrate the managed symlink while preserving manually installed themes.
+  system.activationScripts.herdrIanaTheme = {
+    deps = [ "etc" "users" ];
+    text = ''
+      if [ "$(${pkgs.coreutils}/bin/readlink -- ${ianaConfig})" = ${ianaDotfile} ]; then
+        ${lib.getExe' pkgs.util-linux.bin "runuser"} -u ${user} -- \
+          ${pkgs.coreutils}/bin/ln -sfnT -- ${ianaEtc} ${ianaConfig}
+      fi
+    '';
+  };
 
   systemd.tmpfiles.rules =
     # Explicit parents prevent tmpfiles from creating root-owned home directories.
@@ -108,8 +123,9 @@ in
       (dir "${home}/.local" "0755")
       (dir "${home}/.local/share" "0755")
       (dir "${home}/.local/share/applications" "0755")
-      # L (without +) preserves an existing, manually installed Oh My Zsh.
+      # L (without +) preserves manually installed files.
       "L ${home}/.oh-my-zsh - ${user} users - /etc/oh-my-zsh"
+      "L ${ianaConfig} - ${user} users - ${ianaEtc}"
     ]
     ++ map (n: link "${home}/.config/${n}" "${dots}/${n}") configLinks
     ++ map (n: "L ${home}/.config/${n} - ${user} users - ${dots}/${n}") configLinksIfMissing
