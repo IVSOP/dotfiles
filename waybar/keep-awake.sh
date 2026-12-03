@@ -2,19 +2,18 @@
 set -euo pipefail
 
 action=$1
-bar_pid=${2:-$PPID}
-unit="waybar-keep-awake-$bar_pid.service"
+unit=waybar-keep-awake.service
 
 if [[ $action == acquire ]]; then
     # Preserve the service notification address across systemd-inhibit.
     exec systemd-inhibit --what=idle --mode=block --who=Waybar \
-        --why='Keep-awake mode' -- "$BASH" "$0" hold "$bar_pid" "${NOTIFY_SOCKET:?}"
+        --why='Keep-awake mode' -- "$BASH" "$0" hold "${NOTIFY_SOCKET:?}"
 fi
 
 if [[ $action == hold ]]; then
     # systemd-inhibit runs this only after logind grants the lock.
-    NOTIFY_SOCKET=$3 systemd-notify --ready
-    exec tail --pid="$bar_pid" -f /dev/null
+    NOTIFY_SOCKET=$2 systemd-notify --ready
+    exec sleep infinity
 fi
 
 active_unit() {
@@ -38,6 +37,7 @@ if [[ $action == status ]]; then
 fi
 
 [[ $action == toggle ]] || exit 2
+bar_pid=${2:-$PPID}
 
 runtime=${XDG_RUNTIME_DIR:?}/waybar
 mkdir -p "$runtime"
@@ -59,8 +59,9 @@ if [[ -n $active ]]; then
     body='Normal idle timers are active.'
 else
     if ! systemd-run --user --quiet --collect --unit="$unit" --service-type=notify \
+        --property=PartOf=graphical-session.target \
         --property=NotifyAccess=all --property=TimeoutStartSec=5s \
-        -- "$BASH" "$0" acquire "$bar_pid" 9>&-; then
+        -- "$BASH" "$0" acquire 9>&-; then
         notify --icon=dialog-warning-symbolic 'Could not turn keep-awake mode on'
         exit 1
     fi
@@ -69,5 +70,5 @@ else
     body='Automatic locking, screen blanking, and idle suspend are paused.'
 fi
 
-kill -s RTMIN+10 "$bar_pid"
+kill -s RTMIN+10 "$bar_pid" 2>/dev/null || true
 notify --icon="$icon" "$title" "$body"
