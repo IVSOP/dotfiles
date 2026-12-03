@@ -258,6 +258,22 @@
         "type": "github"
       }
     },
+    "rofi-themer": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796324803,
+        "narHash": "sha256-Ov5jGCd+Znx3IqEnILLdI0ujCzX9VXa+RapumX1nkFM=",
+        "owner": "IVSOP",
+        "repo": "Rofi-Themer",
+        "rev": "4c13904cb9c50f41d998ac01b83a606ae51d42e4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "IVSOP",
+        "repo": "Rofi-Themer",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "backup-parser": "backup-parser",
@@ -270,6 +286,7 @@
         "nixpkgs-codex": "nixpkgs-codex",
         "nixpkgs-hyprland": "nixpkgs-hyprland",
         "nixpkgs-solana": "nixpkgs-solana",
+        "rofi-themer": "rofi-themer",
         "rust-overlay": "rust-overlay_2",
         "steam-controller-status": "steam-controller-status"
       }

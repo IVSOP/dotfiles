@@ -13,8 +13,7 @@ if command -v swaymsg >/dev/null 2>&1; then
 fi
 [[ $monitor =~ ^[a-zA-Z0-9._-]+$ ]] || monitor=eDP-1
 
-read_script="$HOME/Desktop/Rofi-Themer/Scripts/read.sh"
-mapfile -t themes < <("$read_script" waybar 2>/dev/null || true)
+mapfile -t themes < <(rofi-themer-read waybar 2>/dev/null || true)
 resolve_theme() {
     local path=$1 fallback=$2
     if [[ $path = /* && -f $path ]]; then

@@ -3,7 +3,6 @@ exec_always --no-startup-id $HOME/.config/sway/scripts/set-bg.sh
 
 # ithemer daemon for rofi themes
 #exec --no-startup-id $HOME/I-Themer/Scripts/start_daemon.sh
-exec --no-startup-id $HOME/Desktop/Rofi-Themer/Scripts/daemon.sh $HOME/Desktop/Rofi-Themer/data/
 
 # dunst (renders its theme, then starts or reloads)
 exec_always --no-startup-id $HOME/.config/dunst/launch.sh

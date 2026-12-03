@@ -1,33 +1,15 @@
-{ inputs, pkgs, ... }:
+{ pkgs, ... }:
 
-let
-  inherit (import ./overlays.nix inputs) hy3Overlay;
-in
 {
-  nixpkgs.overlays = [ hy3Overlay ];
+  imports = [ ./hyprland.nix ];
   boot.loader.efi.canTouchEfiVariables = true;
 
   # ── Power button ─────────────────────────────────────────────────────
   # systemd's HandlePowerKey default is "poweroff"; suspend instead.
   services.logind.settings.Login.HandlePowerKey = "suspend";
 
-  # ── Graphics (VM) ────────────────────────────────────────────────────
-  hardware.graphics.enable = true;
-
-  # ── Hyprland ──────────────────────────────────────────────────────────
-  programs.hyprland.enable = true;
-
-  environment.etc."hypr/libhy3.so".source = "${pkgs.hy3}/lib/libhy3.so";
-
   # ly display manager
   services.displayManager.ly.enable = true;
-
-  # XDG portal for screen sharing, file dialogs, etc.
-  xdg.portal = {
-    enable = true;
-    # programs.hyprland provides the matching Hyprland portal.
-    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-  };
 
   # ── Audio (PipeWire) ─────────────────────────────────────────────────
   services.pipewire = {

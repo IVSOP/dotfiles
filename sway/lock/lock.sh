@@ -1,7 +1,7 @@
 #!/bin/bash
 # Works with multiple monitors by handling each output separately
 
-NOISE_PATH=$($HOME/Desktop/Rofi-Themer/Scripts/read.sh "i3lock")
+NOISE_PATH=$(rofi-themer-read "i3lock")
 if [[ -z $NOISE_PATH ]]; then
     exit
 fi

@@ -2,8 +2,8 @@
 
 cd $HOME/.config/polybar/current-theme
 
-THEME_PATH=$($HOME/Desktop/Rofi-Themer/Scripts/read.sh "polybar/theme")
-WINS_PATH=$($HOME/Desktop/Rofi-Themer/Scripts/read.sh "polybar/polywins")
+THEME_PATH=$(rofi-themer-read "polybar/theme")
+WINS_PATH=$(rofi-themer-read "polybar/polywins")
 
 if ! [[ -z $THEME_PATH ]]
 then

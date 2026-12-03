@@ -49,7 +49,6 @@ if [[ ! $connector =~ ^[a-zA-Z0-9._-]+$ ]]; then
     exit 1
 fi
 
-read_script="$HOME/Desktop/Rofi-Themer/Scripts/read.sh"
 resolve_theme() {
     local path=$1 fallback=$2
     if [[ $path = /* && -f $path ]]; then
@@ -61,8 +60,8 @@ resolve_theme() {
     fi
 }
 
-mapfile -t bar_themes < <("$read_script" waybar 2>/dev/null || true)
-dunst_theme=$("$read_script" dunst 2>/dev/null || true)
+mapfile -t bar_themes < <(rofi-themer-read waybar 2>/dev/null || true)
+dunst_theme=$(rofi-themer-read dunst 2>/dev/null || true)
 bar_config_fallback="$HOME/.config/waybar/config.jsonc"
 bar_style_fallback="$HOME/.config/waybar/style.css"
 dunst_config_fallback="$HOME/.config/dunst/dunstrc"

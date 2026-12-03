@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 
 
-BG_PATH=$($HOME/Desktop/Rofi-Themer/Scripts/read.sh "background")
+BG_PATH=$(rofi-themer-read "background")
 while [ -z $BG_PATH ]
 do
-    BG_PATH=$($HOME/Desktop/Rofi-Themer/Scripts/read.sh "background")
+    BG_PATH=$(rofi-themer-read "background")
     sleep 0.1
 done
 

@@ -1,6 +1,6 @@
 # NixOS machines
 
-This configuration manages four separate machines:
+This configuration manages four physical machines and a disposable VM:
 
 | Machine | Hostname / flake target | Architecture | User | Machine configuration |
 | --- | --- | --- | --- | --- |
@@ -8,6 +8,7 @@ This configuration manages four separate machines:
 | Desktop | `IVPC` | `x86_64-linux` | `ivsopi3` | [hosts/IVPC](hosts/IVPC/default.nix) |
 | Server | `server` | `x86_64-linux` | `ivsopi3` | [hosts/server](hosts/server/default.nix) |
 | Radxa server (ROCK 4C+) | `rock-server` | `aarch64-linux` | `radxa` | [hosts/rock-server](hosts/rock-server/default.nix) |
+| Virtual machine | `VM` | `x86_64-linux` | `ivm` | [hosts/VM](hosts/VM/default.nix) |
 
 For a fresh laptop, desktop, or x86 server install, start with the
 [simple installation guide](INSTALL.md). It covers disk preparation with optional
@@ -21,7 +22,7 @@ The server and Radxa server have separate configurations and setup procedures:
 
 ## Configuration layout
 
-[flake.nix](flake.nix) defines the four host targets and the image outputs.
+[flake.nix](flake.nix) defines the host targets and the image outputs.
 Start with `hosts/<hostname>/default.nix` to see a machine's imports, settings,
 and hardware configuration.
 
@@ -32,7 +33,7 @@ and hardware configuration.
 - `modules/` holds features that can be selected independently. All three
   installed x86 hosts explicitly import [development](modules/development.nix)
   and [dotfile links](modules/dotfiles.nix).
-  All four hosts share [Docker logging](modules/docker-logging.nix) and read
+  All four physical hosts share [Docker logging](modules/docker-logging.nix) and read
   authorized public keys from [trusted-ssh-keys.nix](trusted-ssh-keys.nix).
 - `images/` configures the [PC installer](images/pc-installer.nix) and
   [Radxa SD image](images/rock-server.nix). The Radxa image imports the board's
@@ -113,6 +114,11 @@ machines.
 changes do not need to be copied into `/etc/nixos` first. Optional arguments
 still select another flake and output directory. Bootvine starts in the ISO's
 initrd and also displays shutdown progress.
+
+## VM
+
+Run `./build-vm.sh`, then boot a writable copy of the QCOW2 in `result-vm/`
+with UEFI. The first boot creates `~/dotfiles` for `ivm`.
 
 ## Docker credentials
 

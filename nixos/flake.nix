@@ -1,6 +1,10 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    rofi-themer = {
+      url = "github:IVSOP/Rofi-Themer";
+      flake = false;
+    };
     # Codex releases reach master before nixos-unstable; update this normally.
     nixpkgs-codex.url = "github:NixOS/nixpkgs/master";
     backup-parser = {
@@ -104,6 +108,7 @@
 
     nixosConfigurations = {
       IVPC = mkX86System ./hosts/IVPC;
+      VM = mkX86System ./hosts/VM;
       ivX13 = mkX86System ./hosts/ivX13;
       server = mkX86System ./hosts/server;
       rock-server = rock4Config;

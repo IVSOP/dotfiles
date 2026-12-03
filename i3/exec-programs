@@ -5,7 +5,6 @@ exec_always --no-startup-id $HOME/.config/i3/Display/set-bg.sh
 
 # ithemer daemon for rofi themes
 #exec --no-startup-id $HOME/I-Themer/Scripts/start_daemon.sh
-exec --no-startup-id $HOME/Desktop/Rofi-Themer/Scripts/daemon.sh $HOME/Desktop/Rofi-Themer/data/
 
 # compton for vsync
 exec_always --no-startup-id $HOME/.config/compton/compton_launch.sh

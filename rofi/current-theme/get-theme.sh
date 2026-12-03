@@ -1,18 +1,18 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-cd $HOME/.config/rofi/current-theme
-
-mapfile -t ROFI_PATHS < <($HOME/Desktop/Rofi-Themer/Scripts/read.sh "rofi/*")
-
-LINK_NAMES=( "dmenu-theme.rasi" "menu-theme.rasi" "network-manager.conf" "network-manager.rasi" "theme.rasi" )
-
-if [ ${#ROFI_PATHS[@]} -eq ${#LINK_NAMES[@]} ] # check if correct number of data was received
-then
-	for (( i=0; i<${#ROFI_PATHS[@]}; i++ ))
-	do
-	    if ! [[ -z ${ROFI_PATHS[$i]} ]]
-	    then
-	        ln -sfT $HOME/${ROFI_PATHS[$i]} ${LINK_NAMES[$i]} # &>> /tmp/rofi_theme_script.txt
-	    fi
-	done
+theme_dir="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/current-theme"
+theme_paths=$(rofi-themer-read 'rofi/*')
+mapfile -t paths <<< "$theme_paths"
+names=(dmenu-theme.rasi menu-theme.rasi network-manager.rasi network-manager.conf theme.rasi)
+if [[ ${#paths[@]} -ne ${#names[@]} ]]; then
+    exit 1
 fi
+
+for index in "${!names[@]}"; do
+    path=${paths[index]}
+    [[ -n $path ]] || continue
+    [[ $path = /* ]] || path="$HOME/$path"
+    [[ -f $path ]] || continue
+    ln -srfT -- "$path" "$theme_dir/${names[index]}"
+done

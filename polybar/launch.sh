@@ -35,10 +35,10 @@ while pgrep -x polybar >/dev/null; do sleep 0.25; echo "Waiting 0.25" | tee -a /
 
 # needs infinite loop, it is mandatory, otherwise no bar will show up
 
-bars=$($HOME/Desktop/Rofi-Themer/Scripts/read.sh "polybar/bar")
+bars=$(rofi-themer-read "polybar/bar")
 while [ -z $bars ]
 do
-	bars=$($HOME/Desktop/Rofi-Themer/Scripts/read.sh "polybar/bar")
+	bars=$(rofi-themer-read "polybar/bar")
 	sleep 0.1
 done
 

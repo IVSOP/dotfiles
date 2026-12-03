@@ -1,6 +1,6 @@
 #!/bin/bash
 
-THEME_PATH=$($HOME/Desktop/Rofi-Themer/Scripts/read.sh "i3")
+THEME_PATH=$(rofi-themer-read "i3")
 
 if ! [[ -z $THEME_PATH ]]
 then

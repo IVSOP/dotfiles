@@ -11,7 +11,7 @@
 pre_lock() {
      # get screenshot and make it blurry with color
     # -q 10 ????????
-    NOISE_PATH=$($HOME/Desktop/Rofi-Themer/Scripts/read.sh "i3lock")
+    NOISE_PATH=$(rofi-themer-read "i3lock")
 
 	if [[ -z $NOISE_PATH ]]
 	then

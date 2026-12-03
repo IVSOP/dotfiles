@@ -19,7 +19,7 @@ elif command -v xrandr >/dev/null 2>&1; then
 fi
 [[ $monitor =~ ^[a-zA-Z0-9._-]+$ ]] || monitor=0
 
-source_path=$("$HOME/Desktop/Rofi-Themer/Scripts/read.sh" dunst 2>/dev/null || true)
+source_path=$(rofi-themer-read dunst 2>/dev/null || true)
 if [[ $source_path = /* && -f $source_path ]]; then
     source_config=$source_path
 elif [[ -f $HOME/$source_path ]]; then

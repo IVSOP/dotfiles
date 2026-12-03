@@ -5,7 +5,7 @@
 
 # this is now in a bash func
 # function lock() {
-#     NOISE_PATH=$($HOME/Desktop/Rofi-Themer/Scripts/read.sh "i3lock")
+#     NOISE_PATH=$(rofi-themer-read "i3lock")
 #
 # 	if [[ -z $NOISE_PATH ]]
 # 	then
