@@ -9,6 +9,8 @@ in
 
   environment.systemPackages = [ packages.crit-iana ];
 
+  fonts.packages = with pkgs; [ geist-font jetbrains-mono ];
+
   programs.herdr-desktop = {
     modUser = "ivsopi3";
     mods = {
