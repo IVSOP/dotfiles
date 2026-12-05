@@ -5,7 +5,7 @@ vm_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 source "$vm_dir/../scripts/common.sh"
 
 if [[ ${1:-} == --help || ${1:-} == -h ]]; then
-    printf 'Usage: %s [out-link]\nFetch the latest dotfiles and build the VM QCOW2 image. Default output link: %s/result-vm\n' "${0##*/}" "$vm_dir"
+    printf 'Usage: %s [out-link]\nFetch the latest dotfiles and build the VM disk and libvirt XML. Default output link: %s/result-vm\n' "${0##*/}" "$vm_dir"
     exit 0
 fi
 if [[ $# -gt 1 ]]; then

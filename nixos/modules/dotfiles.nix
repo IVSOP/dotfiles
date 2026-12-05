@@ -17,13 +17,6 @@ let
   ianaEtc = "/etc/herdr-app/themes/iana.json";
   ianaSource = "${inputs.herdr-mods}/iana-herdr/themes/iana.json";
 
-  # .zshrc sources this path and expects fzf-tab under custom/plugins.
-  ohMyZsh = pkgs.runCommand "oh-my-zsh-with-fzf-tab" { } ''
-    cp -rs ${pkgs.oh-my-zsh}/share/oh-my-zsh $out
-    chmod u+w $out $out/custom $out/custom/plugins
-    ln -s ${pkgs.zsh-fzf-tab}/share/fzf-tab $out/custom/plugins/fzf-tab
-  '';
-
   link = target: source: "L+ ${target} - ${user} users - ${source}";
   dir = target: mode: "d ${target} ${mode} ${user} users - -";
 
@@ -93,8 +86,7 @@ let
   };
 in
 {
-  # Stable target follows rebuilds while the home link preserves manual installs.
-  environment.etc."oh-my-zsh".source = ohMyZsh;
+  imports = [ ./oh-my-zsh.nix ];
   environment.etc."herdr-app/themes/iana.json".source = ianaSource;
 
   # Migrate the managed symlink while preserving manually installed themes.

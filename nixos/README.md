@@ -128,14 +128,16 @@ sudo systemctl start libvirtd
 sudo install -d /var/lib/libvirt/images
 sudo cp --reflink=auto --update=none-fail --no-preserve=mode \
   vm/result-vm/*.qcow2 /var/lib/libvirt/images/nixos-vm.qcow2
-virsh -c qemu:///system define --validate vm/virt-manager.xml
+virsh -c qemu:///system define --validate vm/result-vm/virt-manager.xml
 ```
 
 Open `nixos-vm` in virt-manager under **QEMU/KVM** and start it. The XML
 allocates 12 vCPUs and 7,805 MiB of RAM on IVPC. It uses KVM, host CPU
 passthrough, VirtIO storage, and a local SPICE console with accelerated
 VirtIO graphics. On another host, adjust the vCPU and core counts, memory,
-and SPICE render node in the XML before defining the VM.
+and SPICE render node in the XML template before building the image. The guest
+boots with a read-only VirtIO-FS mount of the host's `/nix/store`. The Nix
+output link keeps the guest's system closure available on the build host.
 
 ## Docker credentials
 

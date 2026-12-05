@@ -3,12 +3,15 @@
   <!-- Half of IVPC's 24 logical CPUs and a quarter of its usable RAM. -->
   <memory unit='MiB'>7805</memory>
   <vcpu placement='static'>12</vcpu>
-  <os firmware='efi'>
+  <memoryBacking>
+    <source type='memfd'/>
+    <access mode='shared'/>
+  </memoryBacking>
+  <os>
     <type arch='x86_64' machine='q35'>hvm</type>
-    <firmware>
-      <feature enabled='no' name='secure-boot'/>
-    </firmware>
-    <boot dev='hd'/>
+    <kernel>@system@/kernel</kernel>
+    <initrd>@system@/initrd</initrd>
+    <cmdline>@commandLine@</cmdline>
   </os>
   <features>
     <acpi/>
@@ -23,6 +26,13 @@
       <source file='/var/lib/libvirt/images/nixos-vm.qcow2'/>
       <target dev='vda' bus='virtio'/>
     </disk>
+    <filesystem type='mount' accessmode='passthrough'>
+      <driver type='virtiofs'/>
+      <binary path='@virtiofsd@' />
+      <source dir='/nix/store'/>
+      <target dir='nix-store'/>
+      <readonly/>
+    </filesystem>
     <interface type='user'>
       <model type='virtio'/>
     </interface>
@@ -34,6 +44,7 @@
     <video>
       <model type='virtio' heads='1' primary='yes'>
         <acceleration accel3d='yes'/>
+        <resolution x='1920' y='1080'/>
       </model>
     </video>
   </devices>

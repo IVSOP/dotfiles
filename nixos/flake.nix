@@ -106,9 +106,13 @@
       { component = "Solana platform-tools"; version = pins.solanaPlatformTools.version; revision = ""; location = "pins.nix + modules/solana.nix hash"; }
     ];
 
-    nixosConfigurations = {
+    nixosConfigurations = rec {
       IVPC = mkX86System ./hosts/IVPC;
-      VM = mkX86System ./hosts/VM;
+      VM = (mkX86System ./hosts/VM).extendModules {
+        modules = [
+          { environment.systemPackages = IVPC.config.environment.systemPackages; }
+        ];
+      };
       ivX13 = mkX86System ./hosts/ivX13;
       server = mkX86System ./hosts/server;
       rock-server = rock4Config;

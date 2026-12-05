@@ -1,2 +1,2 @@
 - [ ] Set up Cachix to share compiled Nix packages across machines, with a retention policy to limit cache growth.
-- [ ] Try a read-only host Nix store with the `VM` guest. Disable the writable exchange mounts, then verify the guest can read the store while writes and access to other host files fail. Compare build time and disk usage with the standalone image.
+
