@@ -10,7 +10,7 @@
   image.modules.qemu-efi.assertions = [
     {
       assertion = vmDotfiles != null;
-      message = "Build the VM image with ./build-vm.sh to fetch the latest dotfiles.";
+      message = "Build the VM image with ./vm/build-vm.sh to fetch the latest dotfiles.";
     }
   ];
 

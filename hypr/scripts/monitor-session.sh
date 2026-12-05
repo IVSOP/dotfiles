@@ -36,8 +36,6 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 0' INT TERM
 
-# The theme daemon may still be starting. Each pass retries its queries and
-# the first pass creates the runtime files before Waybar or Dunst start.
 while :; do
     # The helper uses a nonblocking lock: an interactive mirror command must
     # be able to wait for this loop to acknowledge that the daemon is stopped.

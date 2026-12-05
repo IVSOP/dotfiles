@@ -117,8 +117,25 @@ initrd and also displays shutdown progress.
 
 ## VM
 
-Run `./build-vm.sh`, then boot a writable copy of the QCOW2 in `result-vm/`
-with UEFI. The first boot creates `~/dotfiles` for `ivm`.
+Run `./vm/build-vm.sh` to build or refresh the QCOW2 in `vm/result-vm/`.
+The first boot creates `~/dotfiles` for `ivm`.
+
+For the first import, run these from the NixOS configuration directory. The
+disk copy command refuses to overwrite an existing guest disk.
+
+```sh
+sudo systemctl start libvirtd
+sudo install -d /var/lib/libvirt/images
+sudo cp --reflink=auto --update=none-fail --no-preserve=mode \
+  vm/result-vm/*.qcow2 /var/lib/libvirt/images/nixos-vm.qcow2
+virsh -c qemu:///system define --validate vm/virt-manager.xml
+```
+
+Open `nixos-vm` in virt-manager under **QEMU/KVM** and start it. The XML
+allocates 12 vCPUs and 7,805 MiB of RAM on IVPC. It uses KVM, host CPU
+passthrough, VirtIO storage, and a local SPICE console with accelerated
+VirtIO graphics. On another host, adjust the vCPU and core counts, memory,
+and SPICE render node in the XML before defining the VM.
 
 ## Docker credentials
 

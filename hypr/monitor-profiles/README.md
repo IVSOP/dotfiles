@@ -23,9 +23,10 @@ resolves the current connector name and updates Waybar and Dunst. Generated
 monitor rules live in `hypr/monitors.lua`; generated UI configs live under
 `$XDG_RUNTIME_DIR/hypr-monitor-ui/`.
 
-Waybar and Dunst theme files contain `MONITOR_NAME`. Launch scripts substitute
-the selected connector into runtime copies; the source themes are templates.
-Sway and i3 also render their own copies before starting Waybar or Dunst.
+The monitor helper passes the selected connector to the Waybar and Dunst launch
+scripts. The launch scripts read the selected themes from Rofi-Themer, use the
+local configs when the theme lookup fails, and fill in `MONITOR_NAME` in the
+runtime copies. Sway and i3 use the same launch scripts for their respective apps.
 
 On this machine, `~/.config/hyprmoncfg` points to this directory so the normal
 `hyprmoncfg` command also sees these profiles. Create that symlink on a new
@@ -100,9 +101,7 @@ For a new profile, set its `exec` field to
 `~/.config/hypr/scripts/apply-monitor-ui.sh 'MAKE|MODEL|SERIAL'`, or pass a
 stable connector name such as `eDP-1`. To disable all outputs except those
 listed, use `apply-exclusive-monitor.sh` with the main display first, followed
-by any other displays to keep on. The
-`monitor-session.sh` loop also retries theme selection when Rofi-Themer starts
-late, and it falls back to an available theme until the daemon responds.
+by any other displays to keep on.
 
 Waybar starts or restarts after the monitor layout has stayed unchanged for
 two seconds, avoiding a layer surface created during a mode change.
