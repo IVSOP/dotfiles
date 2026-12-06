@@ -1,5 +1,5 @@
 # One development environment for the desktop, laptop, and regular server.
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 let
   pins = import ../pins.nix;
@@ -12,27 +12,9 @@ let
       withWayland = true;
       withGtkFileSelector = true;
     };
-
-  # Native libraries C-sys crates need. Bevy (alsa/udev at build time, plus
-  # vulkan/wayland/xkbcommon/X11 dlopened at runtime) is the driving case.
-  rustNativeDeps = with pkgs; [
-    alsa-lib
-    systemdLibs      # libudev
-    openssl
-    libxkbcommon
-    wayland
-    vulkan-loader
-    libGL            # libglvnd: gl.pc/egl.pc/glesv2.pc + libGL.so.1, libEGL.so.1
-    libGLU
-    libx11
-    libxcursor
-    libxi
-    libxrandr
-  ];
-
 in
 {
-  imports = [ ./solana.nix ];
+  imports = [ ./rust-native.nix ./solana.nix ];
 
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
@@ -53,19 +35,6 @@ in
     "-L ${mingw.windows.pthreads}/lib";
   # cargo-examples / wasm-server-runner are not in nixpkgs; `cargo install` them.
   environment.sessionVariables.PATH = [ "$HOME/.cargo/bin" ];
-
-  # pkg-config does not search /run/current-system/sw by default, so point it
-  # straight at the dev outputs. Build-time only, so this is safe globally.
-  environment.variables.PKG_CONFIG_PATH =
-    lib.makeSearchPathOutput "dev" "lib/pkgconfig" rustNativeDeps;
-
-  # Libraries that get dlopened at runtime (vulkan, wayland, xkbcommon, X11)
-  # carry no RPATH, so they need a search path. Scoped to interactive shells
-  # rather than set session-wide: a global LD_LIBRARY_PATH can break unrelated
-  # Nix-built apps through library version skew.
-  programs.zsh.interactiveShellInit = ''
-    export LD_LIBRARY_PATH="${lib.makeLibraryPath rustNativeDeps}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-  '';
 
   # ── Android ───────────────────────────────────────────────────────────
   # SDK and NDK are managed by Android Studio's SDK Manager, not by Nix,

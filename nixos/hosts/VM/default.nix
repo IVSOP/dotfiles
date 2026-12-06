@@ -4,6 +4,7 @@
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
     ../../modules/oh-my-zsh.nix
+    ../../modules/rust-native.nix
     ../../profiles/workstation/hyprland.nix
   ];
 
