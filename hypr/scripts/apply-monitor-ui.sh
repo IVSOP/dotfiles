@@ -48,6 +48,18 @@ if [[ ! $connector =~ ^[a-zA-Z0-9._-]+$ ]]; then
     exit 1
 fi
 
+# XWayland can reorder outputs after a profile change or reconnect. Keep Wine
+# and other X11 clients on the primary display selected by the profile.
+xrandr_bin="${XDG_DATA_HOME:-$HOME/.local/share}/hypr-monitor-ui/xrandr/bin/xrandr"
+if [[ ! -x $xrandr_bin ]]; then
+    xrandr_bin=$(command -v xrandr || true)
+fi
+if [[ -n $xrandr_bin && -n ${DISPLAY:-} ]] &&
+    x11_monitors=$("$xrandr_bin" --listactivemonitors 2>/dev/null) &&
+    awk -v output="$connector" '$NF == output && $2 !~ /\*/ { found = 1 } END { exit !found }' <<<"$x11_monitors"; then
+    "$xrandr_bin" --output "$connector" --primary >/dev/null 2>&1 || true
+fi
+
 target_state="v4 $connector $monitor_state"
 restart=()
 if [[ -f $runtime/monitor-change-pending ]] ||
