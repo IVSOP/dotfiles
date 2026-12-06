@@ -119,6 +119,8 @@ initrd and also displays shutdown progress.
 
 Run `./vm/build-vm.sh` to build or refresh the QCOW2 in `vm/result-vm/`.
 The first boot creates `~/dotfiles` for `ivm`.
+To apply a new configuration to an existing VM, follow the
+[in-place update instructions](vm/README.md).
 
 For the first import, run these from the NixOS configuration directory. The
 disk copy command refuses to overwrite an existing guest disk.

@@ -110,7 +110,14 @@
       IVPC = mkX86System ./hosts/IVPC;
       VM = (mkX86System ./hosts/VM).extendModules {
         modules = [
-          { environment.systemPackages = IVPC.config.environment.systemPackages; }
+          {
+            # The VM has no Secret Service session for Docker's auto-detected helper.
+            environment.systemPackages = builtins.filter
+              (pkg: nixpkgs.lib.getName pkg != "docker-credential-secretservice")
+              IVPC.config.environment.systemPackages;
+            environment.variables.PKG_CONFIG_PATH = IVPC.config.environment.variables.PKG_CONFIG_PATH;
+            _module.args.vmPlatformTools = IVPC.config.programs.solana.platformTools;
+          }
         ];
       };
       ivX13 = mkX86System ./hosts/ivX13;

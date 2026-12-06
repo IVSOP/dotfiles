@@ -1,4 +1,4 @@
-{ lib, modulesPath, pkgs, vmDotfiles, ... }:
+{ lib, modulesPath, pkgs, vmDotfiles, vmPlatformTools, ... }:
 
 {
   imports = [
@@ -35,6 +35,12 @@
   users.users.ivm = {
     isNormalUser = true;
     shell = pkgs.zsh;
+    extraGroups = [ "docker" ];
+  };
+
+  virtualisation.docker = {
+    enable = true;
+    enableOnBoot = true;
   };
 
   programs.zsh.enable = true;
@@ -56,6 +62,27 @@
     };
   };
   services.getty.autologinUser = "ivm";
+
+  systemd.services.ivm-solana-platform-tools = {
+    description = "Link the packaged Solana SBF toolchain for ivm";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "systemd-tmpfiles-setup.service" ];
+    before = [ "display-manager.service" "getty@tty1.service" ];
+    serviceConfig = {
+      Type = "oneshot";
+      User = "ivm";
+    };
+    script = ''
+      cache_dir=/home/ivm/.cache/solana/${vmPlatformTools.version}
+      tools="$cache_dir/platform-tools"
+      mkdir -p "$cache_dir"
+      if [ -e "$tools" ] && [ ! -L "$tools" ]; then
+        backup_dir=$(mktemp -d "$cache_dir/platform-tools.backup.XXXXXX")
+        mv -T -- "$tools" "$backup_dir/platform-tools"
+      fi
+      ln -sfnT -- ${vmPlatformTools} "$tools"
+    '';
+  };
 
   systemd.services.ivm-dotfiles = lib.mkIf (vmDotfiles != null) {
     description = "Create the ivm dotfiles checkout";

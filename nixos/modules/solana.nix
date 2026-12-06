@@ -1,5 +1,5 @@
 # Solana CLI, Anchor, and the SBF tools are pinned independently of general Rust.
-{ inputs, pkgs, ... }:
+{ inputs, lib, pkgs, ... }:
 
 let
   pins = import ../pins.nix;
@@ -138,17 +138,26 @@ let
 in
 
 {
-  environment.systemPackages = [
-    solanaCli                        # solana, solana-keygen, test-validator
-    anchorPinned
-    cargoBuildSbf
-  ];
+  options.programs.solana.platformTools = lib.mkOption {
+    type = lib.types.package;
+    readOnly = true;
+    default = platformTools;
+    description = "The pinned SBF toolchain for the packaged cargo-build-sbf.";
+  };
 
-  # Where cargo-build-sbf looks for platform-tools. Interpolating the store
-  # path also GC-roots it. Explicit parents keep the cache writable by the user.
-  systemd.tmpfiles.rules = [
-    "d /home/ivsopi3/.cache/solana 0755 ivsopi3 users - -"
-    "d /home/ivsopi3/.cache/solana/${platformTools.version} 0755 ivsopi3 users - -"
-    "L+ /home/ivsopi3/.cache/solana/${platformTools.version}/platform-tools - ivsopi3 users - ${platformTools}"
-  ];
+  config = {
+    environment.systemPackages = [
+      solanaCli                        # solana, solana-keygen, test-validator
+      anchorPinned
+      cargoBuildSbf
+    ];
+
+    # Where cargo-build-sbf looks for platform-tools. Interpolating the store
+    # path also GC-roots it. Explicit parents keep the cache writable by the user.
+    systemd.tmpfiles.rules = [
+      "d /home/ivsopi3/.cache/solana 0755 ivsopi3 users - -"
+      "d /home/ivsopi3/.cache/solana/${platformTools.version} 0755 ivsopi3 users - -"
+      "L+ /home/ivsopi3/.cache/solana/${platformTools.version}/platform-tools - ivsopi3 users - ${platformTools}"
+    ];
+  };
 }

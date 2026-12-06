@@ -15,6 +15,11 @@
   # OBS Virtual Camera uses the v4l2loopback module.
   boot.extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
 
+  programs.obs-studio = {
+    enable = true;
+    plugins = [ pkgs.obs-studio-plugins.droidcam-obs ];
+  };
+
   # ── System packages ──────────────────────────────────────────────────
   environment.systemPackages = with pkgs; [
     # ─ Hyprland ecosystem ─
@@ -138,7 +143,6 @@
     dbeaver-bin
     telegram-desktop
     discord
-    obs-studio
     obsidian
     pinta
     inkscape
