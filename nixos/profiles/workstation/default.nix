@@ -1,4 +1,4 @@
-{ inputs, lib, pkgs, ... }:
+{ config, inputs, lib, pkgs, ... }:
 
 {
   imports = [
@@ -11,6 +11,9 @@
 
   nixpkgs.overlays = [ inputs.nix4vscode.overlays.default ];
   programs.git.config.core.editor = "code --wait";
+
+  # OBS Virtual Camera uses the v4l2loopback module.
+  boot.extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
 
   # ── System packages ──────────────────────────────────────────────────
   environment.systemPackages = with pkgs; [

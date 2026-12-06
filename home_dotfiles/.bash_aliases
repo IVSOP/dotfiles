@@ -13,6 +13,7 @@ alias nv="nvim"
 
 alias alc='alacritty --working-directory "$(pwd)" > /dev/null 2>&1 & disown'
 alias monitor='$HOME/.config/hypr/scripts/monitor-profile.sh'
+alias cam_init='sudo modprobe v4l2loopback exclusive_caps=1 card_label="OBS Virtual Camera"'
 
 # dev
 # codex rewrites ~/.codex/config.toml itself, so settings put there get
