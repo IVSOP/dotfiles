@@ -39,7 +39,9 @@
     <input type='tablet' bus='usb'/>
     <graphics type='spice'>
       <listen type='none'/>
-      <gl enable='yes' rendernode='/dev/dri/renderD128'/>
+    </graphics>
+    <graphics type='egl-headless'>
+      <gl rendernode='/dev/dri/renderD128'/>
     </graphics>
     <video>
       <model type='virtio' heads='1' primary='yes'>
