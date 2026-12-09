@@ -41,6 +41,30 @@ let
     ];
   });
 
+  # The upstream Agave bundle includes spl-token alongside the Nix-packaged CLI tools.
+  splToken = pkgs.stdenv.mkDerivation rec {
+    pname = "agave-spl-token";
+    version = pins.solanaCli.version;
+
+    src = pkgs.fetchurl {
+      url = "https://github.com/anza-xyz/agave/releases/download/v${version}/solana-release-x86_64-unknown-linux-gnu.tar.bz2";
+      hash = "sha256-UKbtBHTJWOHOP7opj0X8HNMRfbXF3yU8wMfYyCfoE6g=";
+    };
+
+    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+    buildInputs = [ pkgs.stdenv.cc.cc.lib pkgs.udev ];
+
+    dontUnpack = true;
+    installPhase = ''
+      runHook preInstall
+      tar -xjf "$src" solana-release/bin/spl-token
+      install -Dm755 solana-release/bin/spl-token "$out/bin/spl-token"
+      runHook postInstall
+    '';
+
+    meta.platforms = [ "x86_64-linux" ];
+  };
+
   # The SBF LLVM + rust toolchain. cargo-build-sbf would fetch and
   # self-patchelf this at build time; install_if_missing() skips both when
   # its target is a symlink, which the tmpfiles rule below provides.
@@ -148,6 +172,7 @@ in
   config = {
     environment.systemPackages = [
       solanaCli                        # solana, solana-keygen, test-validator
+      splToken
       anchorPinned
       cargoBuildSbf
     ];
