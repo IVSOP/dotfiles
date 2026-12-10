@@ -7,7 +7,7 @@
     "${modulesPath}/installer/cd-dvd/installation-cd-minimal.nix"
   ];
 
-  nixpkgs.config.allowUnfree = true;  # claude-code
+  nixpkgs.config.allowUnfree = true; # claude-code
 
   environment.systemPackages = with pkgs; [
     # ─ Editor / shell ─
@@ -32,7 +32,7 @@
 
     # ─ Network ─
     dnsutils # dig, nslookup, host, nsupdate
-    doggo    # Modern DNS client with DoH and DoT support
+    doggo # Modern DNS client with DoH and DoT support
     curl
     wget
     rsync

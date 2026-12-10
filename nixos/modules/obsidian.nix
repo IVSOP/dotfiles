@@ -11,7 +11,9 @@ let
   # Each file is created only when missing; GUI edits survive rebuilds.
   defaults = {
     "app.json" = { };
-    "appearance.json" = { theme = "obsidian"; };
+    "appearance.json" = {
+      theme = "obsidian";
+    };
     "hotkeys.json" = { };
     "community-plugins.json" = enabled;
     "core-plugins.json" = {
@@ -56,18 +58,24 @@ in
     "d ${home}/Documents/Vault 0755 ${user} users - -"
     (dir settings)
     (dir "${settings}/plugins")
-  ] ++ lib.mapAttrsToList (name: value:
-    "f ${settings}/${name} 0600 ${user} users - ${builtins.toJSON value}"
+  ]
+  ++ lib.mapAttrsToList (
+    name: value: "f ${settings}/${name} 0600 ${user} users - ${builtins.toJSON value}"
   ) defaults
-  ++ lib.concatLists (lib.mapAttrsToList (id: plugin:
-    [ (dir "${settings}/plugins/${id}") ]
-    ++ lib.mapAttrsToList (name: hash:
-      let
-        source = pkgs.fetchurl {
-          url = "https://github.com/${plugin.repo}/releases/download/${plugin.version}/${name}";
-          inherit hash;
-        };
-      in "L+ ${settings}/plugins/${id}/${name} - ${user} users - ${source}"
-    ) plugin.hashes
-  ) plugins);
+  ++ lib.concatLists (
+    lib.mapAttrsToList (
+      id: plugin:
+      [ (dir "${settings}/plugins/${id}") ]
+      ++ lib.mapAttrsToList (
+        name: hash:
+        let
+          source = pkgs.fetchurl {
+            url = "https://github.com/${plugin.repo}/releases/download/${plugin.version}/${name}";
+            inherit hash;
+          };
+        in
+        "L+ ${settings}/plugins/${id}/${name} - ${user} users - ${source}"
+      ) plugin.hashes
+    ) plugins
+  );
 }

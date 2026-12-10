@@ -1,4 +1,11 @@
-{ lib, modulesPath, pkgs, vmDotfiles, vmPlatformTools, ... }:
+{
+  lib,
+  modulesPath,
+  pkgs,
+  vmDotfiles,
+  vmPlatformTools,
+  ...
+}:
 
 {
   imports = [
@@ -29,7 +36,11 @@
       device = "nix-store";
       fsType = "virtiofs";
       neededForBoot = true;
-      options = [ "ro" "nodev" "nosuid" ];
+      options = [
+        "ro"
+        "nodev"
+        "nosuid"
+      ];
     };
   };
 
@@ -51,7 +62,10 @@
     enable = true;
     extest.enable = true;
   };
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nixpkgs.config.allowUnfree = true;
 
   services.displayManager = {
@@ -68,7 +82,10 @@
     description = "Link the packaged Solana SBF toolchain for ivm";
     wantedBy = [ "multi-user.target" ];
     after = [ "systemd-tmpfiles-setup.service" ];
-    before = [ "display-manager.service" "getty@tty1.service" ];
+    before = [
+      "display-manager.service"
+      "getty@tty1.service"
+    ];
     serviceConfig = {
       Type = "oneshot";
       User = "ivm";
@@ -89,7 +106,10 @@
     description = "Create the ivm dotfiles checkout";
     wantedBy = [ "multi-user.target" ];
     after = [ "systemd-tmpfiles-setup.service" ];
-    before = [ "display-manager.service" "getty@tty1.service" ];
+    before = [
+      "display-manager.service"
+      "getty@tty1.service"
+    ];
     serviceConfig = {
       Type = "oneshot";
       User = "ivm";
@@ -107,15 +127,27 @@
     '';
   };
 
-  systemd.tmpfiles.rules = let
-    home = "/home/ivm";
-    link = target: source: "L ${home}/${target} - ivm users - ${source}";
-  in [
-    "d ${home}/.config 0755 ivm users - -"
-    (link ".oh-my-zsh" "/etc/oh-my-zsh")
-  ]
-  ++ map (name: link ".config/${name}" "${home}/dotfiles/${name}") [ "dunst" "hypr" "rofi" "waybar" ]
-  ++ map (name: link name "${home}/dotfiles/home_dotfiles/${name}") [ ".bash_aliases" ".bash_funcs" ".zshenv" ".zshrc" ];
+  systemd.tmpfiles.rules =
+    let
+      home = "/home/ivm";
+      link = target: source: "L ${home}/${target} - ivm users - ${source}";
+    in
+    [
+      "d ${home}/.config 0755 ivm users - -"
+      (link ".oh-my-zsh" "/etc/oh-my-zsh")
+    ]
+    ++ map (name: link ".config/${name}" "${home}/dotfiles/${name}") [
+      "dunst"
+      "hypr"
+      "rofi"
+      "waybar"
+    ]
+    ++ map (name: link name "${home}/dotfiles/home_dotfiles/${name}") [
+      ".bash_aliases"
+      ".bash_funcs"
+      ".zshenv"
+      ".zshrc"
+    ];
 
   # Keep Waybar's output watcher active without applying physical monitor profiles.
   systemd.user.tmpfiles.users.ivm.rules = [
@@ -129,7 +161,11 @@
     XCURSOR_THEME = "Adwaita";
   };
 
-  fonts.packages = with pkgs; [ cantarell-fonts nerd-fonts.jetbrains-mono nerd-fonts.symbols-only ];
+  fonts.packages = with pkgs; [
+    cantarell-fonts
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.symbols-only
+  ];
 
   environment.variables.EDITOR = "nvim";
   # Keep the VM's offline Rust toolchain alongside the desktop's rustup.

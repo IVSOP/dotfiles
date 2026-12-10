@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   pwmPermissions = pkgs.writeShellScript "radxa-pwm-permissions" ''
@@ -13,7 +18,8 @@ let
       fi
     done
   '';
-in {
+in
+{
   # Ported from radxa-system-config 263af2c8 and radxa-udev.
   # Kept separate from server policy so the installer gets hardware support too.
   zramSwap = {
@@ -32,30 +38,30 @@ in {
 
   # Keep the modern NixOS governor; Radxa's older tuning is opt-in.
   powerManagement.cpuFreqGovernor = lib.mkDefault "schedutil";
-  systemd.services.radxa-ondemand-tuning = lib.mkIf (
-    config.powerManagement.cpuFreqGovernor == "ondemand"
-  ) {
-    description = "Radxa ondemand governor tuning";
-    requires = [ "cpufreq.service" ];
-    after = [ "cpufreq.service" ];
-    wantedBy = [ "multi-user.target" ];
-    unitConfig.ConditionVirtualization = false;
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-    };
-    script = ''
-      # Kernels can expose global or per-policy governor attributes.
-      for governor in /sys/devices/system/cpu/cpufreq/ondemand \
-        /sys/devices/system/cpu/cpufreq/policy*/ondemand; do
-        [ -d "$governor" ] || continue
-        printf '%s\n' 1 > "$governor/io_is_busy"
-        printf '%s\n' 10 > "$governor/sampling_down_factor"
-        printf '%s\n' 200000 > "$governor/sampling_rate"
-        printf '%s\n' 25 > "$governor/up_threshold"
-      done
-    '';
-  };
+  systemd.services.radxa-ondemand-tuning =
+    lib.mkIf (config.powerManagement.cpuFreqGovernor == "ondemand")
+      {
+        description = "Radxa ondemand governor tuning";
+        requires = [ "cpufreq.service" ];
+        after = [ "cpufreq.service" ];
+        wantedBy = [ "multi-user.target" ];
+        unitConfig.ConditionVirtualization = false;
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+        };
+        script = ''
+          # Kernels can expose global or per-policy governor attributes.
+          for governor in /sys/devices/system/cpu/cpufreq/ondemand \
+            /sys/devices/system/cpu/cpufreq/policy*/ondemand; do
+            [ -d "$governor" ] || continue
+            printf '%s\n' 1 > "$governor/io_is_busy"
+            printf '%s\n' 10 > "$governor/sampling_down_factor"
+            printf '%s\n' 200000 > "$governor/sampling_rate"
+            printf '%s\n' 25 > "$governor/up_threshold"
+          done
+        '';
+      };
   services.irqbalance.enable = true;
   # RK3399: Radxa directs interrupts away from the four LITTLE cores.
   systemd.services.irqbalance.environment.IRQBALANCE_BANNED_CPULIST = "0-3";
@@ -66,7 +72,11 @@ in {
     enable = true;
     wifi.scanRandMacAddress = false;
     # Leave virtual networks managed by Docker and Tailscale alone.
-    unmanaged = [ "interface-name:tailscale0" "interface-name:docker0" "interface-name:br-*" ];
+    unmanaged = [
+      "interface-name:tailscale0"
+      "interface-name:docker0"
+      "interface-name:br-*"
+    ];
   };
   hardware.bluetooth = {
     enable = true;
@@ -94,8 +104,12 @@ in {
   };
   boot.kernelModules = [
     "i2c-dev"
-    "ledtrig-default-on" "ledtrig-heartbeat" "ledtrig-pattern"
-    "ledtrig-timer" "ledtrig-disk" "ledtrig-netdev"
+    "ledtrig-default-on"
+    "ledtrig-heartbeat"
+    "ledtrig-pattern"
+    "ledtrig-timer"
+    "ledtrig-disk"
+    "ledtrig-netdev"
   ];
   services.udev.extraRules = ''
     SUBSYSTEM=="gpio", KERNEL=="gpiochip*", ACTION=="add|change", GROUP="gpio", MODE="0660"

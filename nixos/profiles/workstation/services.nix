@@ -39,7 +39,7 @@
   # Temporary holes: `sudo nixos-firewall-tool open tcp 8888` / `... reset`.
   networking.firewall = {
     enable = true;
-    checkReversePath = "loose";        # required by tailscale
+    checkReversePath = "loose"; # required by tailscale
     allowedTCPPorts = [ ];
     allowedUDPPorts = [ ];
     interfaces."tailscale0".allowedTCPPorts = [ 22 ];

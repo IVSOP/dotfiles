@@ -1,14 +1,23 @@
-{ config, lib, pkgs, modulesPath, serverSource, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  modulesPath,
+  serverSource,
+  ...
+}:
 
 let
   firmware = pkgs.ubootRock4CPlus.overrideAttrs (old: {
     # Backport nixpkgs 86b713c6: dtc 1.8 rejects binman's @...-SEQ templates.
-    postPatch = builtins.replaceStrings
-      [ ''--replace-fail -Wno-graph_child_address ""'' ]
-      [ ''--replace-fail -Wno-graph_child_address -Eno-node_name_not_empty'' ]
-      old.postPatch;
+    postPatch =
+      builtins.replaceStrings
+        [ ''--replace-fail -Wno-graph_child_address ""'' ]
+        [ "--replace-fail -Wno-graph_child_address -Eno-node_name_not_empty" ]
+        old.postPatch;
   });
-in {
+in
+{
   imports = [
     ../hosts/rock-server
     "${modulesPath}/installer/sd-card/sd-image.nix"
@@ -16,7 +25,10 @@ in {
 
   # sd-image.nix supplies image construction, not an interactive installer.
   hardware.enableAllHardware = lib.mkForce false;
-  boot.supportedFilesystems = lib.mkForce [ "ext4" "vfat" ];
+  boot.supportedFilesystems = lib.mkForce [
+    "ext4"
+    "vfat"
+  ];
   # Bootstrap through a local root login, then set both passwords manually.
   # mutableUsers preserves passwd changes; the Radxa host module restricts SSH.
   users.users.root.initialHashedPassword = "";

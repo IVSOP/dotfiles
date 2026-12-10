@@ -51,88 +51,111 @@
     };
   };
 
-  outputs = inputs@{ nixpkgs, nixpkgs-hyprland, ... }: let
-    system = "x86_64-linux";
+  outputs =
+    inputs@{ nixpkgs, nixpkgs-hyprland, ... }:
+    let
+      system = "x86_64-linux";
 
-    mkX86System = module: nixpkgs.lib.nixosSystem {
-      inherit system;
-      specialArgs = { inherit inputs; };
-      modules = [ module ];
-    };
+      mkX86System =
+        module:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = { inherit inputs; };
+          modules = [ module ];
+        };
 
-    serverSource = builtins.path {
-      path = ./.;
-      name = "rock-server-configuration";
-      filter = path: type: builtins.baseNameOf path != ".git";
-    };
-    rock4Config = nixpkgs.lib.nixosSystem {
-      system = "aarch64-linux";
-      specialArgs = { inherit serverSource; };
-      modules = [ ./images/rock-server.nix ];
-    };
-    rock4ConfigForX86Build = rock4Config.extendModules {
-      modules = [
-        ({ lib, pkgs, ... }: {
-          boot.kernelPackages = lib.mkForce (pkgs.linuxPackagesFor
-            nixpkgs.legacyPackages.${system}.pkgsCross.aarch64-multiplatform.linux);
-        })
-      ];
-    };
-
-  in {
-    lib.manualPins = let
-      pins = import ./pins.nix;
-      inherit (import ./profiles/workstation/overlays.nix inputs) hy3Overlay;
-      fromInput = name: component: version: {
-        inherit component;
-        inherit version;
-        revision = inputs.${name}.rev;
-        location = "flake.nix (${name})";
+      serverSource = builtins.path {
+        path = ./.;
+        name = "rock-server-configuration";
+        filter = path: type: builtins.baseNameOf path != ".git";
       };
-      hyprlandPkgs = nixpkgs-hyprland.legacyPackages.${system};
-    in [
-      (fromInput "nixpkgs-hyprland" "Hyprland" hyprlandPkgs.hyprland.version)
-      {
-        component = "Hyprland portal";
-        version = hyprlandPkgs.xdg-desktop-portal-hyprland.version;
-        revision = nixpkgs-hyprland.rev;
-        location = "flake.nix (nixpkgs-hyprland)";
-      }
-      (fromInput "hy3" "hy3" (hy3Overlay hyprlandPkgs {}).hy3.version)
-      (fromInput "nixpkgs-solana" "Solana CLI" pins.solanaCli.version)
-      (fromInput "nixpkgs-anchor" "Anchor" pins.anchor.version)
-      { component = "Tracy"; version = pins.tracy.version; revision = ""; location = "pins.nix"; }
-      { component = "cargo-build-sbf"; version = pins.cargoBuildSbf.version; revision = ""; location = "pins.nix + modules/solana.nix hashes"; }
-      { component = "Solana platform-tools"; version = pins.solanaPlatformTools.version; revision = ""; location = "pins.nix + modules/solana.nix hash"; }
-    ];
-
-    nixosConfigurations = rec {
-      IVPC = mkX86System ./hosts/IVPC;
-      VM = (mkX86System ./hosts/VM).extendModules {
+      rock4Config = nixpkgs.lib.nixosSystem {
+        system = "aarch64-linux";
+        specialArgs = { inherit serverSource; };
+        modules = [ ./images/rock-server.nix ];
+      };
+      rock4ConfigForX86Build = rock4Config.extendModules {
         modules = [
-          {
-            # The VM has no Secret Service session for Docker's auto-detected helper.
-            environment.systemPackages = builtins.filter
-              (pkg: nixpkgs.lib.getName pkg != "docker-credential-secretservice")
-              IVPC.config.environment.systemPackages;
-            _module.args.vmPlatformTools = IVPC.config.programs.solana.platformTools;
-          }
+          ({ lib, pkgs, ... }: {
+            boot.kernelPackages = lib.mkForce (
+              pkgs.linuxPackagesFor nixpkgs.legacyPackages.${system}.pkgsCross.aarch64-multiplatform.linux
+            );
+          })
         ];
       };
-      ivX13 = mkX86System ./hosts/ivX13;
-      server = mkX86System ./hosts/server;
-      rock-server = rock4Config;
-    };
 
-    packages.aarch64-linux = {
-      server = rock4Config.config.system.build.toplevel;
-      server-image = rock4Config.config.system.build.sdImage;
-    };
+    in
+    {
+      lib.manualPins =
+        let
+          pins = import ./pins.nix;
+          inherit (import ./profiles/workstation/overlays.nix inputs) hy3Overlay;
+          fromInput = name: component: version: {
+            inherit component;
+            inherit version;
+            revision = inputs.${name}.rev;
+            location = "flake.nix (${name})";
+          };
+          hyprlandPkgs = nixpkgs-hyprland.legacyPackages.${system};
+        in
+        [
+          (fromInput "nixpkgs-hyprland" "Hyprland" hyprlandPkgs.hyprland.version)
+          {
+            component = "Hyprland portal";
+            version = hyprlandPkgs.xdg-desktop-portal-hyprland.version;
+            revision = nixpkgs-hyprland.rev;
+            location = "flake.nix (nixpkgs-hyprland)";
+          }
+          (fromInput "hy3" "hy3" (hy3Overlay hyprlandPkgs { }).hy3.version)
+          (fromInput "nixpkgs-solana" "Solana CLI" pins.solanaCli.version)
+          (fromInput "nixpkgs-anchor" "Anchor" pins.anchor.version)
+          {
+            component = "Tracy";
+            version = pins.tracy.version;
+            revision = "";
+            location = "pins.nix";
+          }
+          {
+            component = "cargo-build-sbf";
+            version = pins.cargoBuildSbf.version;
+            revision = "";
+            location = "pins.nix + modules/solana.nix hashes";
+          }
+          {
+            component = "Solana platform-tools";
+            version = pins.solanaPlatformTools.version;
+            revision = "";
+            location = "pins.nix + modules/solana.nix hash";
+          }
+        ];
 
-    packages.${system} = {
-      # x86 builders can select the image using ARM binfmt or a remote builder.
-      server-image = rock4ConfigForX86Build.config.system.build.sdImage;
-      iso = (mkX86System ./images/pc-installer.nix).config.system.build.isoImage;
+      nixosConfigurations = rec {
+        IVPC = mkX86System ./hosts/IVPC;
+        VM = (mkX86System ./hosts/VM).extendModules {
+          modules = [
+            {
+              # The VM has no Secret Service session for Docker's auto-detected helper.
+              environment.systemPackages = builtins.filter (
+                pkg: nixpkgs.lib.getName pkg != "docker-credential-secretservice"
+              ) IVPC.config.environment.systemPackages;
+              _module.args.vmPlatformTools = IVPC.config.programs.solana.platformTools;
+            }
+          ];
+        };
+        ivX13 = mkX86System ./hosts/ivX13;
+        server = mkX86System ./hosts/server;
+        rock-server = rock4Config;
+      };
+
+      packages.aarch64-linux = {
+        server = rock4Config.config.system.build.toplevel;
+        server-image = rock4Config.config.system.build.sdImage;
+      };
+
+      packages.${system} = {
+        # x86 builders can select the image using ARM binfmt or a remote builder.
+        server-image = rock4ConfigForX86Build.config.system.build.sdImage;
+        iso = (mkX86System ./images/pc-installer.nix).config.system.build.isoImage;
+      };
     };
-  };
 }

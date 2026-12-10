@@ -26,7 +26,10 @@
   # which chgrps /sys/class/backlight/*/brightness to the video group and
   # adds group-write — without it the XF86MonBrightness binds can't write
   # to the backlight (file stays root:root 644).
-  services.udev.packages = [ pkgs.brightnessctl pkgs.logitech-udev-rules ];
+  services.udev.packages = [
+    pkgs.brightnessctl
+    pkgs.logitech-udev-rules
+  ];
 
   # ── Removable media ──────────────────────────────────────────────────
   # Nemo's drive sidebar is gvfs talking to udisks2 over D-Bus. gvfs in
@@ -49,7 +52,14 @@
   users.users.ivsopi3 = {
     isNormalUser = true;
     shell = pkgs.zsh;
-    extraGroups = [ "wheel" "networkmanager" "video" "audio" "docker" "libvirtd" ];
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+      "video"
+      "audio"
+      "docker"
+      "libvirtd"
+    ];
   };
 
   # ── GTK / Theming ────────────────────────────────────────────────────
@@ -86,8 +96,15 @@
     fontconfig = {
       antialias = true;
       defaultFonts = {
-        monospace = [ "Noto Sans Mono" "JetBrainsMono Nerd Font" "DejaVu Sans Mono" ];
-        sansSerif = [ "Cantarell" "DejaVu Sans" ];
+        monospace = [
+          "Noto Sans Mono"
+          "JetBrainsMono Nerd Font"
+          "DejaVu Sans Mono"
+        ];
+        sansSerif = [
+          "Cantarell"
+          "DejaVu Sans"
+        ];
         serif = [ "DejaVu Serif" ];
       };
     };
@@ -97,5 +114,5 @@
   security.polkit.enable = true;
 
   # Let hyprlock verify passwords
-  security.pam.services.hyprlock = {};
+  security.pam.services.hyprlock = { };
 }

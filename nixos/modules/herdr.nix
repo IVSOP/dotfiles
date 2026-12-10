@@ -9,7 +9,10 @@ in
 
   environment.systemPackages = [ packages.crit-iana ];
 
-  fonts.packages = with pkgs; [ geist-font jetbrains-mono ];
+  fonts.packages = with pkgs; [
+    geist-font
+    jetbrains-mono
+  ];
 
   programs.herdr-desktop = {
     modUser = "ivsopi3";
@@ -26,7 +29,8 @@ in
         mods-manager
         personal-workspace-chrome
         session-bar
-        tabbed-changes;
+        tabbed-changes
+        ;
     };
   };
 }

@@ -21,8 +21,19 @@
   users.users.radxa = {
     isNormalUser = true;
     extraGroups = [
-      "wheel" "docker" "networkmanager" "lp" "dialout"
-      "audio" "video" "render" "plugdev" "gpio" "i2c" "spidev" "pwm"
+      "wheel"
+      "docker"
+      "networkmanager"
+      "lp"
+      "dialout"
+      "audio"
+      "video"
+      "render"
+      "plugdev"
+      "gpio"
+      "i2c"
+      "spidev"
+      "pwm"
     ];
     openssh.authorizedKeys.keys = import ../../trusted-ssh-keys.nix;
     # No password in the Nix store. Set it during installation.
@@ -92,7 +103,7 @@
     docker-compose
     rsync
     dnsutils # dig, nslookup, host, nsupdate
-    doggo    # Modern DNS client with DoH and DoT support
+    doggo # Modern DNS client with DoH and DoT support
   ];
   documentation.enable = false;
   programs.command-not-found.enable = false;
@@ -100,6 +111,9 @@
     SystemMaxUse = "64M";
     RuntimeMaxUse = "16M";
   };
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   system.stateVersion = "26.05";
 }

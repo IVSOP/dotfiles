@@ -18,7 +18,8 @@ let
 in
 {
   environment.variables.PKG_CONFIG_PATH =
-    lib.makeSearchPathOutput "dev" "lib/pkgconfig" rustNativeDeps;
+    lib.makeSearchPathOutput "dev" "lib/pkgconfig"
+      rustNativeDeps;
 
   # Winit and other Rust crates load these libraries at runtime. Keep the
   # search path in interactive shells to avoid affecting system services.

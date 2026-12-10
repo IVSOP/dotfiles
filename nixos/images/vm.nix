@@ -17,7 +17,13 @@ let
   closure = pkgs.closureInfo { rootPaths = [ system ]; };
 in
 pkgs.runCommand "nixos-vm-image"
-  { nativeBuildInputs = [ pkgs.e2fsprogs pkgs.nix pkgs.qemu-utils ]; }
+  {
+    nativeBuildInputs = [
+      pkgs.e2fsprogs
+      pkgs.nix
+      pkgs.qemu-utils
+    ];
+  }
   ''
     set -o pipefail
     mkdir -p "$out" root/nix/{store,var/nix/profiles}

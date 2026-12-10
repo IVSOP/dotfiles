@@ -1,5 +1,10 @@
 # Shared shell, CLI tools, and system defaults for the desktop, laptop, and server.
-{ lib, pkgs, inputs, ... }:
+{
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   imports = [
@@ -13,9 +18,11 @@
     # Discards expose unused block locations; devices can opt out with false.
     {
       options.boot.initrd.luks.devices = lib.mkOption {
-        type = lib.types.attrsOf (lib.types.submodule {
-          config.allowDiscards = lib.mkDefault true;
-        });
+        type = lib.types.attrsOf (
+          lib.types.submodule {
+            config.allowDiscards = lib.mkDefault true;
+          }
+        );
       };
     }
   ];
@@ -57,7 +64,10 @@
   i18n.defaultLocale = "en_US.UTF-8";
 
   # ── Nix settings ─────────────────────────────────────────────────────
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nixpkgs.config.allowUnfree = true;
   # Include the hash so Nix treats the registry entry as locked and caches evals.
   nix.registry.nixpkgs.to = {
@@ -88,14 +98,14 @@
     curl
     yt-dlp
     openssl
-    apacheHttpd      # htpasswd
+    apacheHttpd # htpasswd
     unzip
     zip
     file
     tree
     man-pages
-    usbutils         # lsusb
-    pciutils         # lspci
+    usbutils # lsusb
+    pciutils # lspci
     efibootmgr
 
     # ─ CLI tools ─
@@ -111,6 +121,7 @@
     gum
     chafa
     rsync
+    nixfmt-tree
     immich-cli
     psmisc
     stress

@@ -7,7 +7,12 @@
 #
 # Symlinks (not copies) on purpose: editing ~/.config/hypr/hyprland.conf edits
 # the repo, no rebuild needed. Nix only owns the wiring, not the contents.
-{ inputs, lib, pkgs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 let
   user = "ivsopi3";
   home = "/home/${user}";
@@ -91,7 +96,10 @@ in
 
   # Migrate the managed symlink while preserving manually installed themes.
   system.activationScripts.herdrIanaTheme = {
-    deps = [ "etc" "users" ];
+    deps = [
+      "etc"
+      "users"
+    ];
     text = ''
       if [ "$(${pkgs.coreutils}/bin/readlink -- ${ianaConfig})" = ${ianaDotfile} ]; then
         ${lib.getExe' pkgs.util-linux.bin "runuser"} -u ${user} -- \

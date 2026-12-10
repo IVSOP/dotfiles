@@ -2,16 +2,18 @@
 
 let
   port = 53317;
-  release = {
-    x86_64-linux = {
-      arch = "x86-64";
-      hash = "sha256-NOuRtjytxJRhkIGCfQBaYEhAGUWg+lQYRr6hKBkv9bw=";
-    };
-    aarch64-linux = {
-      arch = "arm-64";
-      hash = "sha256-jpIj0uhHE7xgkXqEWfEVesSO4905JOvthuPccbBHKVc=";
-    };
-  }.${pkgs.stdenv.hostPlatform.system};
+  release =
+    {
+      x86_64-linux = {
+        arch = "x86-64";
+        hash = "sha256-NOuRtjytxJRhkIGCfQBaYEhAGUWg+lQYRr6hKBkv9bw=";
+      };
+      aarch64-linux = {
+        arch = "arm-64";
+        hash = "sha256-jpIj0uhHE7xgkXqEWfEVesSO4905JOvthuPccbBHKVc=";
+      };
+    }
+    .${pkgs.stdenv.hostPlatform.system};
 
   localsend-cli = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
     pname = "localsend-cli";
@@ -36,7 +38,10 @@ let
       homepage = "https://localsend.org";
       license = lib.licenses.asl20;
       mainProgram = "localsend-cli";
-      platforms = [ "x86_64-linux" "aarch64-linux" ];
+      platforms = [
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
     };
   });
 in

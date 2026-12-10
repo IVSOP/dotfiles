@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   # Installation: temporarily set false to use router/Tailscale DNS before AdGuard runs.
@@ -43,7 +48,11 @@ in
   users.users.ivsopi3 = {
     isNormalUser = true;
     shell = pkgs.zsh;
-    extraGroups = [ "wheel" "docker" "networkmanager" ];
+    extraGroups = [
+      "wheel"
+      "docker"
+      "networkmanager"
+    ];
     openssh.authorizedKeys.keys = import ../../trusted-ssh-keys.nix;
     # Set the local login/sudo password during installation.
   };
@@ -53,7 +62,11 @@ in
   networking.networkmanager = {
     enable = true; # Includes nmcli and nmtui.
     dns = if useAdguardDNS then "none" else "default";
-    unmanaged = [ "interface-name:tailscale0" "interface-name:docker0" "interface-name:br-*" ];
+    unmanaged = [
+      "interface-name:tailscale0"
+      "interface-name:docker0"
+      "interface-name:br-*"
+    ];
     # Do not create DHCP profiles for otherwise unconfigured Ethernet ports.
     settings.main.no-auto-default = "*";
     ensureProfiles.profiles.server-lan = {

@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   systemd.services.traefik-recover = lib.mkIf config.services.tailscale.enable {
@@ -6,7 +11,10 @@
     wantedBy = [ "docker.service" ];
     requires = [ "docker-proxy-network.service" ];
     wants = [ "tailscaled.service" ];
-    after = [ "docker-proxy-network.service" "tailscaled.service" ];
+    after = [
+      "docker-proxy-network.service"
+      "tailscaled.service"
+    ];
     partOf = [ "docker.service" ];
     path = [
       config.services.tailscale.package
