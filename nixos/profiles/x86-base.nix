@@ -94,6 +94,7 @@
     neovim
     delta
     tmux
+    zellij
     wget
     curl
     yt-dlp

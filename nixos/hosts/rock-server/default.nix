@@ -99,6 +99,7 @@
 
   environment.defaultPackages = [ ];
   environment.systemPackages = with pkgs; [
+    zellij
     efibootmgr
     docker-compose
     rsync
