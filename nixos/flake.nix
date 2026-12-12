@@ -5,8 +5,6 @@
       url = "github:IVSOP/Rofi-Themer/main";
       flake = false;
     };
-    # Codex releases reach master before nixos-unstable; update this normally.
-    nixpkgs-codex.url = "github:NixOS/nixpkgs/master";
     backup-parser = {
       url = "github:IVSOP/backup_parser";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -109,6 +107,12 @@
           (fromInput "hy3" "hy3" (hy3Overlay hyprlandPkgs { }).hy3.version)
           (fromInput "nixpkgs-solana" "Solana CLI" pins.solanaCli.version)
           (fromInput "nixpkgs-anchor" "Anchor" pins.anchor.version)
+          {
+            component = "Codex CLI";
+            version = pins.codex.version;
+            revision = "";
+            location = "pins.nix (version and release hashes)";
+          }
           {
             component = "Tracy";
             version = pins.tracy.version;

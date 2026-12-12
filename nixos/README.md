@@ -26,3 +26,6 @@ They select the configuration by hostname and accept an optional target argument
   If the formatter is missing, the first rebuild installs it and formatting starts on the next run.
 - [./update.sh](update.sh) updates unpinned inputs and tracked sources, rebuilds, and refreshes Rust toolchains.
 - [./gc.sh](gc.sh) deletes old generations, collects garbage, and refreshes the boot menu.
+
+Run [./scripts/pins.sh](scripts/pins.sh) to list manually pinned packages, including Codex CLI.
+To bump Codex, update its version and upstream release checksums in [pins.nix](pins.nix).
