@@ -19,7 +19,7 @@ alias cam_init='sudo modprobe v4l2loopback exclusive_caps=1 card_label="OBS Virt
 # codex rewrites ~/.codex/config.toml itself, so settings put there get
 # clobbered; pass them as flags instead. The cx* aliases below inherit this.
 alias codex='codex -c tui.auto_recap=false'
-alias cxastra='codex --model gpt-6.2-astra --config model_reasoning_effort=high'
+alias cxastra='codex --model gpt-6.3-astra --config model_reasoning_effort=high'
 alias cxsol='codex --model gpt-6.2-sol --config model_reasoning_effort=high'
 alias cxluna='codex --model gpt-6-luna --config model_reasoning_effort=high'
 alias npi="npm install"
