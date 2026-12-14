@@ -55,6 +55,8 @@ let
     "herdr-app/layouts/Custom.json"
     "herdr-app/layouts/Custom.svg"
     "herdr-app/layouts/.state/Custom.json"
+    # Heroic also keeps a copy in store/config.json alongside local window state.
+    "heroic/config.json"
   ];
 
   # ~/<n> -> ~/dotfiles/home_dotfiles/<n>
@@ -119,6 +121,7 @@ in
       (dir "${home}/.config/herdr-app/layouts" "0755")
       (dir "${home}/.config/herdr-app/layouts/.state" "0755")
       (dir "${home}/.config/herdr-app/themes" "0755")
+      (dir "${home}/.config/heroic" "0700")
       (dir "${home}/.ssh" "0700")
       (dir "${home}/.local" "0755")
       (dir "${home}/.local/share" "0755")

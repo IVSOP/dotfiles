@@ -162,6 +162,7 @@
     pandoc
 
     # ─ Gaming ─
+    heroic
     wineWow64Packages.stable
     protontricks
 

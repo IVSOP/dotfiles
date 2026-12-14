@@ -1,0 +1,153 @@
+/* Iana for Heroic. The filename supplies the body class. */
+body.iana {
+  color-scheme: dark;
+
+  /* Iana palette shared with Herdr and VS Code. */
+  --neutral-01: #1d1e22;
+  --neutral-02: #262626;
+  --neutral-03: #333637;
+  --neutral-04: #464d4f;
+  --neutral-05: #a6acb9;
+  --neutral-06: #e2e2e2;
+  --neutral-07: #eaeaea;
+  --neutral-08: #ffffff;
+  --iana-amber: #fab763;
+  --iana-blue: #6699cc;
+  --iana-sky: #95b2d6;
+  --iana-purple: #c594c5;
+  --iana-teal: #5fb3b3;
+  --iana-green: #a3ce9e;
+  --iana-red: #ee6a6f;
+  --iana-orange: #fa8763;
+
+  /* Workspace, panels, inputs and dialogs. */
+  --background: var(--neutral-02);
+  --background-darker: var(--neutral-01);
+  --background-darker-80: #1d1e22cc;
+  --background-lighter: var(--neutral-03);
+  --background-light: var(--background-lighter);
+  --background-secondary: var(--background-lighter);
+  --background-hover: #2b2c2c;
+  --body-background: var(--background-darker);
+  --current-background: var(--body-background);
+  --gradient-body-background: var(--body-background);
+  --background-gradient: var(--background);
+  --input-background: var(--background-lighter);
+  --border-color: #343434;
+  --divider: var(--border-color);
+  --search-bar-background: var(--background);
+  --search-bar-border: var(--accent);
+  --modal-background: var(--background);
+  --modal-border: var(--neutral-04);
+  --modal-backdrop: #000000b3;
+  --controller-hints-background: transparent;
+  --osk-background: var(--body-background);
+  --osk-button-background: var(--input-background);
+  --osk-button-border: var(--neutral-04);
+
+  /* Text and navigation. Heroic uses tertiary text on filled buttons. */
+  --text-default: var(--neutral-06);
+  --text-primary: var(--text-default);
+  --text-title: var(--text-default);
+  --text-secondary: var(--neutral-05);
+  --text-muted: var(--text-secondary);
+  --text-log: var(--text-secondary);
+  --text-tertiary: var(--neutral-01);
+  --text-quartenary: var(--text-tertiary);
+  --text-hover: var(--neutral-08);
+  --brand-text-01: var(--text-default);
+  --brand-text-02: var(--text-secondary);
+  --brand-text-03: var(--iana-sky);
+  --brand-text-04: var(--iana-purple);
+  --brand-text-05: var(--iana-purple);
+  --accent: var(--iana-amber);
+  --accent-overlay: #ffd199;
+  --accent-02: #c594c526;
+  --link-highlight: var(--iana-sky);
+  --navbar-background: var(--background);
+  --navbar-inactive: var(--text-default);
+  --navbar-active: var(--accent);
+  --navbar-accent: var(--accent);
+  --navbar-active-background: var(--background-lighter);
+  --icons-background: var(--background);
+  --action-icon: var(--text-secondary);
+  --action-icon-hover: var(--text-hover);
+  --action-icon-active: var(--accent);
+  --icon-disabled: #858585;
+  --icon-disabled-overlay: var(--neutral-04);
+
+  /* Action buttons and library controls. */
+  --brand-primary: var(--iana-blue);
+  --brand-primary-hover: var(--iana-sky);
+  --brand-secondary: var(--iana-purple);
+  --brand-secondary-hover: #d7afd7;
+  --primary: var(--brand-primary);
+  --primary-hover: var(--brand-primary-hover);
+  --primary-active: #92b0ce;
+  --secondary: var(--brand-secondary);
+  --secondary-hover: var(--brand-secondary-hover);
+  --secondary-active: var(--iana-purple);
+  --primary-button: var(--primary);
+  --primary-button-hover: var(--primary-hover);
+  --secondary-button: var(--secondary);
+  --secondary-button-overlay: var(--secondary-hover);
+  --tertiary-button: var(--accent);
+  --tertiary-button-overlay: var(--accent-overlay);
+  --button-stroke: var(--accent);
+  --disabled-button: var(--neutral-03);
+  --disabled-button-overlay: var(--neutral-04);
+  --play-button: var(--success);
+  --install-button: var(--primary);
+  --install-button-hover: var(--primary-hover);
+  --download-button: var(--iana-sky);
+  --success-button: var(--success);
+  --cancel-button: var(--danger);
+  --cancel-button-overlay: var(--danger-hover);
+  --cancel-button-hover: var(--danger-hover);
+  --stop-button: #ee6a6f40;
+
+  /* Downloads, game status and notifications. */
+  --status-default: var(--text-default);
+  --status-default-hover: var(--text-hover);
+  --status-success: var(--iana-green);
+  --status-success-hover: #bce2b8;
+  --status-warning: var(--iana-amber);
+  --status-warning-hover: var(--accent-overlay);
+  --status-danger: var(--iana-red);
+  --status-danger-hover: #ff9397;
+  --status-info: var(--iana-teal);
+  --status-info-hover: #82cece;
+  --success: var(--status-success);
+  --success-hover: var(--status-success-hover);
+  --warning: var(--status-warning);
+  --warning-hover: var(--status-warning-hover);
+  --danger: var(--status-danger);
+  --danger-rgb: 238, 106, 111;
+  --danger-hover: var(--status-danger-hover);
+  --error: var(--danger);
+  --text-warning: var(--warning);
+  --text-danger: var(--danger);
+  --anticheat-denied: var(--iana-orange);
+  --anticheat-unknown: var(--text-secondary);
+  --gamecard-title-color: #1d1e22ee;
+  --gradient-gamecard: linear-gradient(transparent, var(--gamecard-title-color) 55%);
+}
+
+body.iana ::selection {
+  color: var(--text-default);
+  background: #4f4f4f;
+}
+
+body.iana .Sidebar .Sidebar__item.active:not(.SidebarLinks__subItem) {
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+body.iana .Sidebar .Sidebar__item:not(.active):hover {
+  background: var(--background-hover);
+  color: var(--text-hover);
+}
+
+body.iana .consoleQuitButton:hover,
+body.iana .consoleQuitButton:focus-visible {
+  color: var(--text-tertiary);
+}
