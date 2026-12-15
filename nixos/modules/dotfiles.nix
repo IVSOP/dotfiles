@@ -8,6 +8,7 @@
 # Symlinks (not copies) on purpose: editing ~/.config/hypr/hyprland.conf edits
 # the repo, no rebuild needed. Nix only owns the wiring, not the contents.
 {
+  config,
   inputs,
   lib,
   pkgs,
@@ -17,6 +18,7 @@ let
   user = "ivsopi3";
   home = "/home/${user}";
   dots = "${home}/dotfiles";
+  isWorkstation = config.networking.hostName == "IVPC" || config.networking.hostName == "ivX13";
   ianaConfig = "${home}/.config/herdr-app/themes/iana.json";
   ianaDotfile = "${dots}/herdr-app/themes/iana.json";
   ianaEtc = "/etc/herdr-app/themes/iana.json";
@@ -55,9 +57,9 @@ let
     "herdr-app/layouts/Custom.json"
     "herdr-app/layouts/Custom.svg"
     "herdr-app/layouts/.state/Custom.json"
-    # Heroic also keeps a copy in store/config.json alongside local window state.
-    "heroic/config.json"
-  ];
+  ]
+  # Heroic also keeps a copy in store/config.json alongside local window state.
+  ++ lib.optional isWorkstation "heroic/config.json";
 
   # ~/<n> -> ~/dotfiles/home_dotfiles/<n>
   homeLinks = [
@@ -85,12 +87,6 @@ let
   nestedLinks = [
     ".ssh/config"
   ];
-
-  # Anything that doesn't follow the patterns above.
-  extraLinks = {
-    "${home}/.config/hyprmoncfg" = "${dots}/hypr/monitor-profiles";
-    "${home}/.local/share/applications/nemo-mpv-image.desktop" = "${dots}/nemo/nemo-mpv-image.desktop";
-  };
 in
 {
   imports = [ ./oh-my-zsh.nix ];
@@ -121,17 +117,18 @@ in
       (dir "${home}/.config/herdr-app/layouts" "0755")
       (dir "${home}/.config/herdr-app/layouts/.state" "0755")
       (dir "${home}/.config/herdr-app/themes" "0755")
-      (dir "${home}/.config/heroic" "0700")
       (dir "${home}/.ssh" "0700")
       (dir "${home}/.local" "0755")
       (dir "${home}/.local/share" "0755")
       (dir "${home}/.local/share/applications" "0755")
+      (link "${home}/.config/hyprmoncfg" "${dots}/hypr/monitor-profiles")
+      (link "${home}/.local/share/applications/nemo-mpv-image.desktop" "${dots}/nemo/nemo-mpv-image.desktop")
       # L (without +) preserves manually installed files.
       "L ${home}/.oh-my-zsh - ${user} users - /etc/oh-my-zsh"
       "L ${ianaConfig} - ${user} users - ${ianaEtc}"
     ]
+    ++ lib.optional isWorkstation (dir "${home}/.config/heroic" "0700")
     ++ map (n: link "${home}/.config/${n}" "${dots}/${n}") configLinks
     ++ map (n: "L ${home}/.config/${n} - ${user} users - ${dots}/${n}") configLinksIfMissing
-    ++ map (n: link "${home}/${n}" "${dots}/home_dotfiles/${n}") (homeLinks ++ nestedLinks)
-    ++ builtins.attrValues (builtins.mapAttrs link extraLinks);
+    ++ map (n: link "${home}/${n}" "${dots}/home_dotfiles/${n}") (homeLinks ++ nestedLinks);
 }

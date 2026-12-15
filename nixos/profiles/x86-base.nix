@@ -8,10 +8,8 @@
 
 {
   imports = [
-    ../modules/bootvine.nix
     ../modules/codex.nix
     ../modules/docker-logging.nix
-    ../modules/localsend-cli.nix
     ../modules/secure-boot.nix
 
     # Apply to all LUKS mappings, including those in generated hardware configs.
@@ -26,6 +24,12 @@
       };
     }
   ];
+
+  services.bootvine.enable = lib.mkDefault true;
+
+  # LocalSend uses UDP for discovery and TCP for transfers.
+  networking.firewall.allowedTCPPorts = [ 53317 ];
+  networking.firewall.allowedUDPPorts = [ 53317 ];
 
   services.fstrim = {
     enable = lib.mkDefault true;
@@ -124,6 +128,7 @@
     rsync
     nixfmt-tree
     immich-cli
+    (callPackage ../modules/localsend-cli.nix { })
     psmisc
     stress
     gdu

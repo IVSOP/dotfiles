@@ -19,7 +19,6 @@ in
     ../../profiles/x86-base.nix
     ../../modules/development.nix
     ../../modules/dotfiles.nix
-    (import ../../modules/docker-credentials.nix { backend = "pass"; })
     ./hardware-configuration.nix
     ./fan.nix
     ./traefik-recover.nix
@@ -113,6 +112,11 @@ in
     # Authenticate once with sudo tailscale up; state survives reboot.
   };
 
+  programs.gnupg.agent = {
+    enable = true;
+    pinentryPackage = pkgs.pinentry-curses;
+  };
+
   virtualisation.docker = {
     enable = true;
     enableOnBoot = true;
@@ -204,6 +208,11 @@ in
   environment.systemPackages = with pkgs; [
     sbctl
     docker-compose
+    pass
+    (runCommand "docker-credential-pass" { } ''
+      mkdir -p "$out/bin"
+      ln -s ${docker-credential-helpers}/bin/docker-credential-pass "$out/bin/"
+    '')
     dnsutils
     doggo
     ffmpeg-full

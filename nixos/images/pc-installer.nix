@@ -1,11 +1,17 @@
-{ pkgs, modulesPath, ... }:
+{
+  lib,
+  pkgs,
+  modulesPath,
+  ...
+}:
 
 {
   imports = [
-    ../modules/bootvine.nix
     ../modules/codex.nix
     "${modulesPath}/installer/cd-dvd/installation-cd-minimal.nix"
   ];
+
+  services.bootvine.enable = lib.mkDefault true;
 
   nixpkgs.config.allowUnfree = true; # claude-code
 

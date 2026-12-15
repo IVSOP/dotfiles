@@ -4,7 +4,6 @@
   imports = [
     ./rock-4c-plus.nix
     ../../modules/docker-logging.nix
-    ../../modules/localsend-cli.nix
   ];
 
   networking.hostName = lib.mkDefault "rock-server";
@@ -68,8 +67,8 @@
     allowPing = false;
     checkReversePath = "loose";
     trustedInterfaces = [ "tailscale0" ];
-    allowedTCPPorts = [ ];
-    allowedUDPPorts = [ ];
+    allowedTCPPorts = [ 53317 ]; # LocalSend transfers
+    allowedUDPPorts = [ 53317 ]; # LocalSend discovery
   };
   networking.nftables = {
     enable = true;
@@ -102,6 +101,7 @@
     zellij
     efibootmgr
     docker-compose
+    (callPackage ../../modules/localsend-cli.nix { })
     rsync
     dnsutils # dig, nslookup, host, nsupdate
     doggo # Modern DNS client with DoH and DoT support

@@ -1,7 +1,6 @@
 # Solana CLI, Anchor, and the SBF tools are pinned independently of general Rust.
 {
   inputs,
-  lib,
   pkgs,
   ...
 }:
@@ -78,56 +77,7 @@ let
     meta.platforms = [ "x86_64-linux" ];
   };
 
-  # The SBF LLVM + rust toolchain. cargo-build-sbf would fetch and
-  # self-patchelf this at build time; install_if_missing() skips both when
-  # its target is a symlink, which the tmpfiles rule below provides.
-  platformTools = pkgs.stdenv.mkDerivation rec {
-    pname = "solana-platform-tools";
-    version = pins.solanaPlatformTools.version; # Rust 1.95.0 / LLVM 22
-
-    src = pkgs.fetchurl {
-      url = "https://github.com/anza-xyz/platform-tools/releases/download/${version}/platform-tools-linux-x86_64.tar.bz2";
-      hash = "sha256-e4LrQgta69HlWQ2wriXFI+ygZyTUI4rgITlpBTVjbDc=";
-    };
-
-    sourceRoot = "."; # tarball has no top-level dir
-
-    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
-    buildInputs = [
-      pkgs.stdenv.cc.cc.lib
-      pkgs.zlib
-      pkgs.libedit
-      pkgs.ncurses
-      pkgs.xz
-      pkgs.libxml2
-    ];
-
-    # Both only affect lldb, which nothing here uses.
-    autoPatchelfIgnoreMissingDeps = [ "libpython3.10.so.1.0" ];
-    dontCheckForBrokenSymlinks = true;
-
-    dontStrip = true;
-
-    installPhase = ''
-      runHook preInstall
-      mkdir -p $out
-      cp -r rust llvm version.md $out/
-      runHook postInstall
-    '';
-
-    # nixpkgs ships libedit.so.0 and libxml2.so.16; these want .so.2. Must
-    # run before autoPatchelf resolves deps.
-    preFixup = ''
-      while IFS= read -r -d ''' f; do
-        if [ "$(head -c 4 "$f" | od -An -tx1 | tr -d ' \n')" = "7f454c46" ]; then
-          patchelf \
-            --replace-needed libedit.so.2 libedit.so \
-            --replace-needed libxml2.so.2 libxml2.so \
-            "$f" 2>/dev/null || true
-        fi
-      done < <(find $out -type f -print0)
-    '';
-  };
+  platformTools = import ./solana-platform-tools.nix { inherit pkgs; };
 
   # What `anchor build` shells out to, pinned independently of solana-cli.
   # Upstream now releases the builder from its own repository.
@@ -166,8 +116,6 @@ let
       "cargo-build-sbf"
     ];
 
-    passthru = { inherit platformTools; };
-
     doCheck = false; # suite wants network and a toolchain
 
     nativeBuildInputs = [
@@ -180,29 +128,11 @@ let
     '';
   };
 in
-
 {
-  options.programs.solana.platformTools = lib.mkOption {
-    type = lib.types.package;
-    readOnly = true;
-    default = platformTools;
-    description = "The pinned SBF toolchain for the packaged cargo-build-sbf.";
-  };
-
-  config = {
-    environment.systemPackages = [
-      solanaCli # solana, solana-keygen, test-validator
-      splToken
-      anchorPinned
-      cargoBuildSbf
-    ];
-
-    # Where cargo-build-sbf looks for platform-tools. Interpolating the store
-    # path also GC-roots it. Explicit parents keep the cache writable by the user.
-    systemd.tmpfiles.rules = [
-      "d /home/ivsopi3/.cache/solana 0755 ivsopi3 users - -"
-      "d /home/ivsopi3/.cache/solana/${platformTools.version} 0755 ivsopi3 users - -"
-      "L+ /home/ivsopi3/.cache/solana/${platformTools.version}/platform-tools - ivsopi3 users - ${platformTools}"
-    ];
-  };
+  environment.systemPackages = [
+    solanaCli # solana, solana-keygen, test-validator
+    splToken
+    anchorPinned
+    cargoBuildSbf
+  ];
 }

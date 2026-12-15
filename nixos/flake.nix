@@ -129,23 +129,13 @@
             component = "Solana platform-tools";
             version = pins.solanaPlatformTools.version;
             revision = "";
-            location = "pins.nix + modules/solana.nix hash";
+            location = "pins.nix + modules/solana-platform-tools.nix hash";
           }
         ];
 
-      nixosConfigurations = rec {
+      nixosConfigurations = {
         IVPC = mkX86System ./hosts/IVPC;
-        VM = (mkX86System ./hosts/VM).extendModules {
-          modules = [
-            {
-              # The VM has no Secret Service session for Docker's auto-detected helper.
-              environment.systemPackages = builtins.filter (
-                pkg: nixpkgs.lib.getName pkg != "docker-credential-secretservice"
-              ) IVPC.config.environment.systemPackages;
-              _module.args.vmPlatformTools = IVPC.config.programs.solana.platformTools;
-            }
-          ];
-        };
+        VM = mkX86System ./hosts/VM;
         ivX13 = mkX86System ./hosts/ivX13;
         server = mkX86System ./hosts/server;
         rock-server = rock4Config;

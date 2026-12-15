@@ -22,6 +22,10 @@
   # then declared in each workstation's host module.
   services.openssh.authorizedKeysInHomedir = false;
 
+  # Ly unlocks the keyring via PAM. The x86 profile already runs ssh-agent.
+  services.gnome.gnome-keyring.enable = true;
+  services.gnome.gcr-ssh-agent.enable = false;
+
   # ── Docker ───────────────────────────────────────────────────────────
   virtualisation.docker.enable = true;
   # Fully manual: `systemctl start docker`. enableOnBoot drops dockerd from
@@ -43,20 +47,6 @@
     allowedTCPPorts = [ ];
     allowedUDPPorts = [ ];
     interfaces."tailscale0".allowedTCPPorts = [ 22 ];
-  };
-
-  # ── LocalSend ────────────────────────────────────────────────────────
-  programs.localsend = {
-    enable = true;
-    # Flutter's executable needs libz.so.1 directly. Adding a build input
-    # alone does not put zlib in its runtime search path.
-    package = pkgs.localsend.overrideAttrs (old: {
-      postFixup = (old.postFixup or "") + ''
-        ${lib.getExe pkgs.patchelf} --add-rpath ${lib.makeLibraryPath [ pkgs.zlib ]} \
-          "$out/app/localsend/localsend_app"
-      '';
-    });
-    openFirewall = false; # The shared LocalSend CLI module opens the same ports.
   };
 
   # ── Tailscale ────────────────────────────────────────────────────────

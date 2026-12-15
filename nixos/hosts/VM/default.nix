@@ -1,17 +1,21 @@
 {
+  inputs,
   lib,
   modulesPath,
   pkgs,
   vmDotfiles,
-  vmPlatformTools,
   ...
 }:
-
+let
+  platformTools = import ../../modules/solana-platform-tools.nix { inherit pkgs; };
+in
 {
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
+    ../../modules/codex.nix
+    ../../modules/desktop-apps.nix
+    ../../modules/development-packages.nix
     ../../modules/oh-my-zsh.nix
-    ../../modules/rust-native.nix
     ../../profiles/workstation/hyprland.nix
   ];
 
@@ -91,14 +95,14 @@
       User = "ivm";
     };
     script = ''
-      cache_dir=/home/ivm/.cache/solana/${vmPlatformTools.version}
+      cache_dir=/home/ivm/.cache/solana/${platformTools.version}
       tools="$cache_dir/platform-tools"
       mkdir -p "$cache_dir"
       if [ -e "$tools" ] && [ ! -L "$tools" ]; then
         backup_dir=$(mktemp -d "$cache_dir/platform-tools.backup.XXXXXX")
         mv -T -- "$tools" "$backup_dir/platform-tools"
       fi
-      ln -sfnT -- ${vmPlatformTools} "$tools"
+      ln -sfnT -- ${platformTools} "$tools"
     '';
   };
 
@@ -168,9 +172,145 @@
   ];
 
   environment.variables.EDITOR = "nvim";
-  # Keep the VM's offline Rust toolchain alongside the desktop's rustup.
-  environment.systemPackages = [
-    (lib.hiPrio pkgs.rustc)
-    (lib.hiPrio pkgs.cargo)
+  environment.systemPackages = with pkgs; [
+    # Prefer the offline toolchain over rustup's shims.
+    (lib.hiPrio rustc)
+    (lib.hiPrio cargo)
+
+    # Shell and development
+    neovim
+    tmux
+    zellij
+    delta
+    git-lfs
+    lazygit
+    lazydocker
+    herdr-core
+    inputs.herdr-mods.packages.${pkgs.stdenv.hostPlatform.system}.crit-iana
+    herdr-desktop
+    claude-code
+    codex
+    unityhub
+    dbeaver-bin
+    eza
+    bat
+    fzf
+    ripgrep
+    fd
+    jq
+    gum
+    chafa
+    yazi
+    fend
+    tldr
+    man-pages
+    nixfmt-tree
+    gnupg
+    age
+    openssl
+    apacheHttpd
+
+    # Files, networking and monitoring
+    wget
+    curl
+    yt-dlp
+    unzip
+    zip
+    file
+    tree
+    pv
+    zstd
+    rsync
+    sshfs
+    (callPackage ../../modules/localsend-cli.nix { })
+    restic
+    backrest
+    inputs.backup-parser.packages.${pkgs.stdenv.hostPlatform.system}.default
+    immich-cli
+    dnsutils
+    doggo
+    somo
+    nethogs
+    netcat-openbsd
+    w3m
+    tailscale
+    cloudflare-warp
+    psmisc
+    stress
+    gdu
+    duf
+    htop
+    btop
+    usbutils
+    pciutils
+
+    # Hyprland session and utilities
+    alacritty
+    dunst
+    rofi
+    waybar
+    hyprpaper
+    hypridle
+    hyprlock
+    hyprsunset
+    hyprpicker
+    hyprmoncfg
+    networkmanagerapplet
+    solaar
+    nemo-with-extensions
+    glib.bin
+    android-file-transfer
+    file-roller
+    pavucontrol
+    desktop-file-utils
+    adwaita-icon-theme
+    wl-clipboard
+    wl-clip-persist
+    brightnessctl
+    playerctl
+    libnotify
+    slurp
+    grim
+    hyprshot
+    satty
+    swaybg
+    wayland-utils
+    wlprop
+    libsForQt5.qtwayland
+    kdePackages.qtwayland
+    wdisplays
+
+    # Hyprland plugin build dependencies
+    hyprland.dev
+    pixman
+    libdrm
+    pango
+    libinput
+    wayland
+    libxkbcommon
+
+    # Applications and media
+    google-chrome
+    telegram-desktop
+    discord
+    obsidian
+    pinta
+    inkscape
+    kdePackages.kdenlive
+    libresprite
+    libreoffice
+    blender
+    qbittorrent
+    pandoc
+    veracrypt
+    ffmpeg-full
+    libavif
+    mpv
+    ffmpegthumbnailer
+    mediainfo
+    imagemagick
+    qpwgraph
+    wineWow64Packages.stable
+    protontricks
   ];
 }
