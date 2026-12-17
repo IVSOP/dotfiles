@@ -23,6 +23,8 @@ in
     # ─ Dev tools ─
     gcc
     go
+    gopls
+    delve
     gnumake
     cmake
     meson

@@ -1,5 +1,15 @@
 {
   "obsidianPlugins": {
+    "cards-view": {
+      "enable": true,
+      "hashes": {
+        "main.js": "sha256-MPOvankaXvLQsQalACvrX1A0/392Xjss4KsGoJujySg=",
+        "manifest.json": "sha256-yl90OTEyucXfGQ71pjosYNB8BF4B9njXrijaZyI2sb4=",
+        "styles.css": "sha256-i6La5SngdY1gUEQrLBl1iDDAwQeScbbG0jUEFe2eBUw="
+      },
+      "repo": "jillro/obsidian-cards-view-plugin",
+      "version": "1.11.1"
+    },
     "file-tree-alternative": {
       "enable": false,
       "hashes": {

@@ -27,6 +27,7 @@
         "dtoplak.vscode-glsllint"
         "expertlsp.expert"
         "fwcd.kotlin"
+        "golang.go"
         "ianandhum.protobuf-support"
         "ivsop.iana"
         "jeff-hykin.polacode-2019"
