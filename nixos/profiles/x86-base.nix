@@ -188,12 +188,9 @@
     };
   };
 
-  # FHS shebang paths. NixOS ships only /bin/sh and /usr/bin/env, so scripts
-  # written on Arch (where /bin is a symlink to /usr/bin) need the path they
-  # actually name. Prefer `#!/usr/bin/env bash` in new scripts over growing
-  # this list.
+  # NixOS 27.05 links /bin to /usr/bin, so this covers both #!/bin/bash
+  # and #!/usr/bin/bash. Prefer `#!/usr/bin/env bash` in new scripts.
   systemd.tmpfiles.rules = [
-    "L+ /bin/bash - - - - ${pkgs.bashInteractive}/bin/bash"
     "L+ /usr/bin/bash - - - - ${pkgs.bashInteractive}/bin/bash"
   ];
 }

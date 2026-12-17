@@ -3,22 +3,22 @@
     "file-tree-alternative": {
       "enable": false,
       "hashes": {
-        "main.js": "sha256-dqlU3SRg348+W+F96JU9lcscwygb3x5nlKWnknXGQes=",
-        "manifest.json": "sha256-VjIB+wI0gzQBLFfc1JSlPu/TIkaZPdd34MDAJk0DF6g=",
+        "main.js": "sha256-I5srmpNwheUli6937duzcxIfT64MrObOHwFaM1v/i5s=",
+        "manifest.json": "sha256-M6NaiNh5ljsMPi92vLWv7GD8xamWL3ddWqhvJvQn36A=",
         "styles.css": "sha256-qvRA28pZ4ZTohMPp74+SEQH6egIvWgFMS/kbVVb/chE="
       },
       "repo": "ozntel/file-tree-alternative",
-      "version": "2.6.4"
+      "version": "2.6.5"
     },
     "obsidian-excalidraw-plugin": {
       "enable": true,
       "hashes": {
-        "main.js": "sha256-3MA82YfQOLQI4ofDh8ASh0AGyJ8ZTPgiEYhCpz+qDdU=",
-        "manifest.json": "sha256-6jVScaYkIGYw4RYKqUc2X9ELB8+wMGC6OHUvOiPlQWE=",
-        "styles.css": "sha256-UBPtRTUMwDYHY1Jl8TNelvKKc87Jn70Ye9Gn2fe/Yho="
+        "main.js": "sha256-vw2krPHzmgfA7cW7yAn5QQJzBN9VFZpI3cLE3V32FE4=",
+        "manifest.json": "sha256-5kXuDo22mGIah/J8e1L35bSXUe4UQG6z3TB6lhB00M4=",
+        "styles.css": "sha256-pMZ1zOS2rDscMkX3n9+bUpIeB07+qzK9HyLqoHhTlpY="
       },
       "repo": "zsviczian/obsidian-excalidraw-plugin",
-      "version": "2.29.4"
+      "version": "2.30.1"
     },
     "obsidian-git": {
       "enable": false,
@@ -33,12 +33,12 @@
     "obsidian-livesync": {
       "enable": true,
       "hashes": {
-        "main.js": "sha256-B6JWyrrD0tFkN6AWLSniGe35chasP7KBhTGlBbxmY/M=",
-        "manifest.json": "sha256-w9Y0ivDgd7r3rSPvJ8bIltPnFggb1TD+c0vvoS+f9aE=",
-        "styles.css": "sha256-71/zHUD8fIL0Tah3sPYaSWHsnwVaFPI/8OWE/Wnv9P8="
+        "main.js": "sha256-esSHQg1lTqPPhpGstZ3hJ/HI8ZyoSYE45uM30GA57j8=",
+        "manifest.json": "sha256-El1pnzHLPt9koU/aOtaJ0izkzSEiDw5ptRgfkcEtGzQ=",
+        "styles.css": "sha256-8EoByUpbby/uI1H8BL9b/8BVMCIAPGkwGn1cZJi+ASc="
       },
       "repo": "vrtmrz/obsidian-livesync",
-      "version": "1.0.52"
+      "version": "1.0.56"
     }
   },
   "radxaFirmware": {
