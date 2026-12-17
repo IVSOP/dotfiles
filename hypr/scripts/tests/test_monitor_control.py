@@ -34,7 +34,11 @@ elif sys.argv[1] == 'eval':
             continue
         for k in ('disabled', 'scale', 'transform'):
             if k in rule: m[k] = rule[k]
-        if 'mirror' in rule: m['mirrorOf'] = rule['mirror'] or 'none'
+        if 'mirror' in rule:
+            m['mirrorOf'] = rule['mirror'] or 'none'
+            if rule['mirror'] and os.environ.get('MIRROR_BY_ID'):
+                source = next(item for item in data if item['name'] == rule['mirror'])
+                m['mirrorOf'] = str(source['id'])
         if 'position' in rule and rule['position'] != 'auto':
             m['x'], m['y'] = map(int, rule['position'].split('x'))
         if 'mode' in rule:
@@ -164,6 +168,23 @@ class MonitorControlTest(unittest.TestCase):
         self.command('unmirror')
         self.await_condition(lambda: self.mode_is('paused'))
         self.assertEqual(self.outputs(), before)
+
+    def test_mirror_by_id_survives_session_check_and_restores_layout(self):
+        before = [dict(display('eDP-1'), id=0), dict(display('HDMI-A-1'), id=1)]
+        self.state.write_text(json.dumps(before))
+        self.command('pause')
+        self.command('mirror', MIRROR_BY_ID='1')
+        self.assertEqual(self.outputs()[1]['mirrorOf'], '0')
+        # Also cover numeric zero in the background disconnect check.
+        mirrored = self.outputs()
+        mirrored[1]['mirrorOf'] = 0
+        self.state.write_text(json.dumps(mirrored))
+        subprocess.run(['python3', str(self.scripts / 'monitor-mirror.py'), 'check'],
+                       env=self.env, check=True, timeout=10)
+        self.assertEqual(self.command('mode').strip(), 'mirror')
+        self.command('unmirror')
+        self.assertEqual(self.outputs(), before)
+        self.assertEqual(self.command('mode').strip(), 'paused')
 
     def test_receiver_disconnect_recovers_and_resumes_auto(self):
         self.command('mirror')

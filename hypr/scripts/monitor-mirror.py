@@ -22,12 +22,19 @@ def monitors():
     result = json.loads(run("hyprctl", "-j", "monitors", "all"))
     if not isinstance(result, list):
         raise RuntimeError("Hyprland did not return a monitor list")
+    # Hyprland can report mirrorOf as a monitor ID (including "0") instead
+    # of a connector name. Resolve it against this snapshot before hotplug.
+    names = {str(m["id"]): m["name"] for m in result if "id" in m}
+    for monitor in result:
+        source = mirror_of(monitor)
+        if source:
+            monitor["mirrorOf"] = names.get(source, source)
     return result
 
 
 def mirror_of(monitor):
     value = monitor.get("mirrorOf")
-    return "" if value in (None, "", "none") else value
+    return "" if value in (None, "", "none") else str(value)
 
 
 def usable(monitor):
