@@ -132,19 +132,39 @@ function warp() {
     sudo systemctl $1 warp-svc.service
 }
 
+function _latest_screenshot() {
+    local dir="$HOME/Pictures/Screenshots" image_path
+    if [ ! -d "$dir" ]; then
+        printf 'Screenshot directory does not exist: %s\n' "$dir" >&2
+        return 1
+    fi
+
+    # Sort by timestamp in the filename since the AVIF conversion reset mtimes.
+    if ! IFS= read -r -d '' image_path < <(
+        find -H "$dir" -maxdepth 1 -type f ! -name '.*' -regextype posix-extended \
+            -iregex '.*\.(avif|png|jpe?g|webp|gif|bmp|tiff?|heic)' -print0 |
+            sort -z | tail -z -n 1
+    ); then
+        printf 'No screenshots found in %s\n' "$dir" >&2
+        return 1
+    fi
+    printf '%s\n' "$image_path"
+}
+
 # screenshot copy
 function sc() {
+    local image_path
+    image_path=$(_latest_screenshot) || return 1
+
     # Screenshots are saved as AVIF, which nothing pastes yet, so decode to PNG.
-    ffmpeg -v error -i "$HOME/Pictures/Screenshots/$(\ls ~/Pictures/Screenshots | tail -n 1)" \
+    ffmpeg -v error -i "$image_path" \
         -f image2pipe -vcodec png - | wl-copy --type image/png
 }
 
 # screenshot delete
 function sd() {
     local image_path
-    # Sort by name, not mtime: names are YYYY_MM_DD-HHMMSS and mtimes were all
-    # flattened by the bulk AVIF conversion.
-    image_path="$HOME/Pictures/Screenshots/$(\ls "$HOME/Pictures/Screenshots" | tail -n 1)"
+    image_path=$(_latest_screenshot) || return 1
 
     chafa "$image_path" # --size=x$(( $(tput lines) / 2 )) $IMAGE_PATH
 
