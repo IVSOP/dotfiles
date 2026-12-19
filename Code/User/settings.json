@@ -153,13 +153,6 @@
     "editor.bracketPairColorization.enabled": false
     },
     "workbench.colorTheme": "Iana",
-    "editor.semanticTokenColorCustomizations": {
-        "[Iana]": {
-            "rules": {
-                "method:go": "#A3CE9E"
-            }
-        }
-    },
     "extensions.autoUpdate": "off",
     "extensions.autoCheckUpdates": false,
     "scm.defaultViewMode": "tree",
