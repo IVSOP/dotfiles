@@ -20,6 +20,7 @@
       ''
     ))
 
+    (lib.hiPrio rust-analyzer) # Prefer this over rustup's proxy.
     (vscode-with-extensions.override {
       vscodeExtensions =
         pkgs.nix4vscode.forVscode [
@@ -55,7 +56,6 @@
           "redhat.java"
           "redhat.vscode-xml"
           "rickynormandeau.mariana-pro"
-          "rust-lang.rust-analyzer"
           "slevesque.shader"
           "streetsidesoftware.code-spell-checker"
           "svelte.svelte-vscode"
@@ -68,6 +68,8 @@
           "wakatime.vscode-wakatime"
         ]
         ++ [
+          vscode-extensions.rust-lang.rust-analyzer
+
           # Restore "ivsop.iana" above once nix4vscode has 0.0.4.
           (vscode-utils.extensionFromVscodeMarketplace {
             publisher = "IVSOP";

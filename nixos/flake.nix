@@ -16,7 +16,6 @@
     steam-controller-status = {
       url = "github:IVSOP/steam_controller_status";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.rust-overlay.follows = "rust-overlay";
     };
     lanzaboote = {
       url = "github:nix-community/lanzaboote";
@@ -26,19 +25,6 @@
       url = "github:nix-community/nix4vscode";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    rust-overlay = {
-      url = "github:oxalica/rust-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # Last nixpkgs revision that packaged anchor 1.0.2, before the 1.1.2
-    # bump in 5f6aeca1d. Used only for that one binary, which the cache
-    # already has built; deliberately NOT `follows = "nixpkgs"`, since the
-    # whole point is to evaluate it against its own contemporaries.
-    nixpkgs-anchor = {
-      url = "github:NixOS/nixpkgs/536c906eb9a9a2a38e7a454f4a4ff254b1e6f493";
-    };
-    # Solana CLI 4.0.3, independently pinned from the host toolchain.
-    nixpkgs-solana.url = "github:NixOS/nixpkgs/f4a03c008967841f2a0b3cb7c436fc6fc31671f6";
     # Keep Hyprland and its portal on the same package set without updating
     # the rest of the system. hy3 must build against that exact Hyprland.
     nixpkgs-hyprland.url = "github:NixOS/nixpkgs/d5cc6833999746cffdfe0598f7bc801a57b887a9";
@@ -105,8 +91,6 @@
             location = "flake.nix (nixpkgs-hyprland)";
           }
           (fromInput "hy3" "hy3" (hy3Overlay hyprlandPkgs { }).hy3.version)
-          (fromInput "nixpkgs-solana" "Solana CLI" pins.solanaCli.version)
-          (fromInput "nixpkgs-anchor" "Anchor" pins.anchor.version)
           {
             component = "Codex CLI";
             version = pins.codex.version;
@@ -118,18 +102,6 @@
             version = pins.tracy.version;
             revision = "";
             location = "pins.nix";
-          }
-          {
-            component = "cargo-build-sbf";
-            version = pins.cargoBuildSbf.version;
-            revision = "";
-            location = "pins.nix + modules/solana.nix hashes";
-          }
-          {
-            component = "Solana platform-tools";
-            version = pins.solanaPlatformTools.version;
-            revision = "";
-            location = "pins.nix + modules/solana-platform-tools.nix hash";
           }
         ];
 

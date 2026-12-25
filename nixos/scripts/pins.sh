@@ -26,5 +26,5 @@ else
     fi
 fi
 printf '\nFor fixed flake commits: edit flake.nix, then run nix flake update INPUT --flake %q.\n' "path:$config_dir"
-printf 'For package versions: edit pins.nix and refresh the associated source/Cargo hashes.\n'
-printf 'General Rust and other unpinned inputs update automatically.\n\n'
+printf 'For package versions: edit pins.nix and refresh the associated source hashes.\n'
+printf 'Unpinned inputs update automatically.\n\n'

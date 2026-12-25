@@ -12,9 +12,7 @@ enabling Lanzaboote in Nix does not itself enable firmware enforcement.
 [The server host](hosts/server/default.nix) imports the same
 [x86 base profile](profiles/x86-base.nix), [development module](modules/development.nix),
 and [dotfile links](modules/dotfiles.nix) used by the desktop and laptop. These
-share the CLI packages, Git configuration,
-Zsh/SSH agent, development packages (including stable/nightly Rust, cross targets,
-Solana/Anchor, Android tools, and database tools), tmpfs `/tmp`, swappiness `1`,
+share CLI and development tools, Git configuration, Zsh/SSH agent, tmpfs `/tmp`, swappiness `1`,
 and a `100M` journal limit. Git uses Neovim on the server. The workstation profile
 adds VS Code and its extensions, Herdr Desktop, Unity Hub, and Hyprland plugin
 build dependencies.

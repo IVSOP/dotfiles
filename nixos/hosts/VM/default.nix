@@ -6,9 +6,6 @@
   vmDotfiles,
   ...
 }:
-let
-  platformTools = import ../../modules/solana-platform-tools.nix { inherit pkgs; };
-in
 {
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
@@ -82,30 +79,6 @@ in
   };
   services.getty.autologinUser = "ivm";
 
-  systemd.services.ivm-solana-platform-tools = {
-    description = "Link the packaged Solana SBF toolchain for ivm";
-    wantedBy = [ "multi-user.target" ];
-    after = [ "systemd-tmpfiles-setup.service" ];
-    before = [
-      "display-manager.service"
-      "getty@tty1.service"
-    ];
-    serviceConfig = {
-      Type = "oneshot";
-      User = "ivm";
-    };
-    script = ''
-      cache_dir=/home/ivm/.cache/solana/${platformTools.version}
-      tools="$cache_dir/platform-tools"
-      mkdir -p "$cache_dir"
-      if [ -e "$tools" ] && [ ! -L "$tools" ]; then
-        backup_dir=$(mktemp -d "$cache_dir/platform-tools.backup.XXXXXX")
-        mv -T -- "$tools" "$backup_dir/platform-tools"
-      fi
-      ln -sfnT -- ${platformTools} "$tools"
-    '';
-  };
-
   systemd.services.ivm-dotfiles = lib.mkIf (vmDotfiles != null) {
     description = "Create the ivm dotfiles checkout";
     wantedBy = [ "multi-user.target" ];
@@ -173,10 +146,6 @@ in
 
   environment.variables.EDITOR = "nvim";
   environment.systemPackages = with pkgs; [
-    # Prefer the offline toolchain over rustup's shims.
-    (lib.hiPrio rustc)
-    (lib.hiPrio cargo)
-
     # Shell and development
     neovim
     tmux

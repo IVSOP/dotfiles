@@ -27,6 +27,3 @@ export XDG_SESSION_DESKTOP=Hyprland
 export SDL_VIDEODRIVER=wayland
 export MOZ_ENABLE_WAYLAND=1
 export GDK_BACKEND="wayland,x11"
-
-export PATH="/home/ivsopi3/.local/share/solana/install/active_release/bin:$PATH"
-

@@ -99,5 +99,6 @@ source ~/.bash_funcs
 
 export _JAVA_OPTIONS='-Dawt.useSystemAAFontSettings=on' # doesnt do anything??
 
-. "$HOME/.cargo/env"
-
+if [ -f "$HOME/.cargo/env" ]; then
+    . "$HOME/.cargo/env"
+fi

@@ -1,4 +1,8 @@
 {
+  "agave": {
+    "version": "4.4.2",
+    "hash": "sha256-Fl0p+oH4oLzlfGRxJOOLPg8aA/7bspwtGX3xp4BGexs="
+  },
   "obsidianPlugins": {
     "cards-view": {
       "enable": true,

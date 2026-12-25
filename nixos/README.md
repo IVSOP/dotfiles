@@ -24,7 +24,7 @@ They select the configuration by hostname and accept an optional target argument
 
 - [./rebuild.sh](rebuild.sh) formats the local Nix files, copies the configuration to `/etc/nixos`, and applies it.
   If the formatter is missing, the first rebuild installs it and formatting starts on the next run.
-- [./update.sh](update.sh) updates unpinned inputs and tracked sources, rebuilds, and refreshes Rust toolchains.
+- [./update.sh](update.sh) updates unpinned inputs and tracked sources, then rebuilds.
 - [./gc.sh](gc.sh) deletes old generations, collects garbage, and refreshes the boot menu.
 
 Run [./scripts/pins.sh](scripts/pins.sh) to list manually pinned packages, including Codex CLI.

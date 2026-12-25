@@ -172,22 +172,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-anchor": {
-      "locked": {
-        "lastModified": 1782872117,
-        "narHash": "sha256-1OTpVD4z4KsG+WPH8O2BshANoWyCaaUCYf3ZMhslsHI=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "536c906eb9a9a2a38e7a454f4a4ff254b1e6f493",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "536c906eb9a9a2a38e7a454f4a4ff254b1e6f493",
-        "type": "github"
-      }
-    },
     "nixpkgs-hyprland": {
       "locked": {
         "lastModified": 1794537146,
@@ -201,22 +185,6 @@
         "owner": "NixOS",
         "repo": "nixpkgs",
         "rev": "d5cc6833999746cffdfe0598f7bc801a57b887a9",
-        "type": "github"
-      }
-    },
-    "nixpkgs-solana": {
-      "locked": {
-        "lastModified": 1794042290,
-        "narHash": "sha256-ziZn2PvCJE5JEEpqTdxXwJpPB+L3YqoCpTAMCzyaP3U=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "f4a03c008967841f2a0b3cb7c436fc6fc31671f6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "f4a03c008967841f2a0b3cb7c436fc6fc31671f6",
         "type": "github"
       }
     },
@@ -267,11 +235,8 @@
         "lanzaboote": "lanzaboote",
         "nix4vscode": "nix4vscode",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-anchor": "nixpkgs-anchor",
         "nixpkgs-hyprland": "nixpkgs-hyprland",
-        "nixpkgs-solana": "nixpkgs-solana",
         "rofi-themer": "rofi-themer",
-        "rust-overlay": "rust-overlay_2",
         "steam-controller-status": "steam-controller-status"
       }
     },
@@ -299,6 +264,7 @@
     "rust-overlay_2": {
       "inputs": {
         "nixpkgs": [
+          "steam-controller-status",
           "nixpkgs"
         ]
       },
@@ -321,9 +287,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "rust-overlay": [
-          "rust-overlay"
-        ]
+        "rust-overlay": "rust-overlay_2"
       },
       "locked": {
         "lastModified": 1794966512,

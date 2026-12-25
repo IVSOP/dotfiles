@@ -20,6 +20,20 @@ prefetch_hash() {
     nix store prefetch-file --json --hash-type sha256 "$1" | jq -er '.hash'
 }
 
+# Agave's stable channel can lag behind GitHub's latest release.
+bundle=solana-release-x86_64-unknown-linux-gnu
+commit=$(curl -fsSL --retry 2 --max-time 60 "https://release.anza.xyz/stable/$bundle.yml" |
+    awk '$1 == "commit:" {print $2}')
+version=$(github 'anza-xyz/agave/tags?per_page=100' | jq -er --arg commit "$commit" '
+    first(.[] | select(.commit.sha == $commit) | .name | select(test("^v[0-9]+[.][0-9]+[.][0-9]+$")) | ltrimstr("v"))
+    // error("No Agave release tag for stable commit \($commit)")')
+if [[ $version != "$(jq -r '.agave.version' "$pending")" ]]; then
+    hash=$(prefetch_hash "https://github.com/anza-xyz/agave/releases/download/v$version/$bundle.tar.bz2")
+    jq --arg version "$version" --arg hash "$hash" '.agave = {$version, $hash}' "$pending" > "$pending.next"
+    mv -- "$pending.next" "$pending"
+fi
+printf 'Agave stable: %s\n' "$version"
+
 mapfile -t plugins < <(jq -r '.obsidianPlugins | keys[]' "$pending")
 for id in "${plugins[@]}"; do
     repo=$(jq -r --arg id "$id" '.obsidianPlugins[$id].repo' "$pending")

@@ -1,8 +1,43 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 let
   pins = import ../pins.nix;
-  mingw = pkgs.pkgsCross.mingw-msvcrt-x86_64;
+  agave = (lib.importJSON ../sources.json).agave;
+
+  solana = pkgs.stdenvNoCC.mkDerivation {
+    pname = "solana-cli";
+    inherit (agave) version;
+    src = pkgs.fetchurl {
+      url = "https://github.com/anza-xyz/agave/releases/download/v${agave.version}/solana-release-x86_64-unknown-linux-gnu.tar.bz2";
+      inherit (agave) hash;
+    };
+    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+    buildInputs = with pkgs; [
+      stdenv.cc.cc.lib
+      systemdLibs
+      openssl
+    ];
+    dontStrip = true;
+    installPhase = ''
+      mkdir -p "$out/bin"
+      install -m755 bin/{solana,solana-*,spl-token,agave-ledger-tool,cargo-*-sbf} "$out/bin/"
+    '';
+  };
+
+  nativeLibraries = with pkgs; [
+    alsa-lib
+    systemdLibs
+    openssl
+    libxkbcommon
+    wayland
+    vulkan-loader
+    libGL
+    libGLU
+    libx11
+    libxcursor
+    libxi
+    libxrandr
+  ];
 
   # Keep the profiler compatible with 0.13.1 clients, even after nixpkgs updates.
   # Use native Wayland under Hyprland and GTK for open/save dialogs.
@@ -14,10 +49,20 @@ let
     };
 in
 {
-  imports = [
-    ./rust-native.nix
-    ./solana.nix
+  environment.etc."rustup/settings.toml".text = ''
+    default_toolchain = "stable"
+  '';
+  environment.sessionVariables.PATH = [ "$HOME/.cargo/bin" ];
+
+  environment.variables.PKG_CONFIG_PATH = lib.concatStringsSep ":" [
+    (lib.makeSearchPathOutput "dev" "lib/pkgconfig" nativeLibraries)
+    "${pkgs.xorgproto}/share/pkgconfig"
   ];
+
+  # Winit loads display backends at runtime.
+  programs.zsh.interactiveShellInit = ''
+    export LD_LIBRARY_PATH="''${LD_LIBRARY_PATH:+$LD_LIBRARY_PATH:}${lib.makeLibraryPath nativeLibraries}"
+  '';
 
   environment.systemPackages = with pkgs; [
     # ─ Dev tools ─
@@ -32,14 +77,9 @@ in
     pkg-config
     cpio
     rustup
-    cargo-edit
-    cargo-expand
-    wasm-bindgen-cli
-    wasm-pack
-    cargo-ndk # wires the NDK linker for android targets
-    mingw.stdenv.cc # x86_64-w64-mingw32-gcc, linker for windows-gnu
+    solana
     nodejs
-    yarn # anchor test runner shells out to yarn
+    yarn
     maven
     (python3.withPackages (ps: [ ps.pyyaml ])) # YAML inventory parsing in deployment scripts
     postgresql
