@@ -2,25 +2,19 @@
 
 # Run a shell function as root: sudof FUNCTION [ARG...].
 sudof() {
-    if [ "$#" -eq 0 ]; then
-        printf 'Usage: sudof FUNCTION [ARG...]\n' >&2
-        return 1
-    fi
+    [ "$#" -gt 0 ] || {
+        echo 'Usage: sudof FUNCTION [ARG...]' >&2
+        return 2
+    }
 
-    local fn="$1" definition runner
-    shift
-    if ! definition=$(typeset -f -- "$fn"); then
-        printf 'Not a shell function: %s\n' "$fn" >&2
-        return 1
-    fi
-
-    if [ -n "${ZSH_VERSION-}" ]; then
-        runner=zsh
-    else
-        runner=bash
-    fi
-
-    sudo "$runner" -c "$definition"$'\n''"$@"' -- "$fn" "$@"
+    sudo bash -c '
+        source "$0" || exit 1
+        declare -F -- "$1" >/dev/null || {
+            echo "Unknown function: $1" >&2
+            exit 127
+        }
+        "$@"
+    ' "$HOME/.bash_funcs" "$@"
 }
 
 function setup_code_sway() {
