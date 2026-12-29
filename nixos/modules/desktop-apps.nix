@@ -109,6 +109,7 @@
           ext = slug: {
             install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
             installation_mode = "force_installed";
+            private_browsing = true;
           };
         in
         {
