@@ -93,6 +93,13 @@ in
     powerOnBoot = true;
   };
 
+  # Herdr reads the systemd user environment. Remove when programs.ssh.startAgent
+  # exports SSH_AUTH_SOCK there too.
+  # Home Manager handles this, but we'd add a dependency for one variable.
+  environment.etc."environment.d/60-ssh-agent.conf".text = ''
+    SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent
+  '';
+
   services.openssh = {
     enable = true;
     openFirewall = false;
