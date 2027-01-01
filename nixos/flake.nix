@@ -45,7 +45,10 @@
         nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = { inherit inputs; };
-          modules = [ module ];
+          modules = [
+            module
+            ./modules/openssh.nix
+          ];
         };
 
       serverSource = builtins.path {
@@ -56,7 +59,10 @@
       rock4Config = nixpkgs.lib.nixosSystem {
         system = "aarch64-linux";
         specialArgs = { inherit serverSource; };
-        modules = [ ./images/rock-server.nix ];
+        modules = [
+          ./images/rock-server.nix
+          ./modules/openssh.nix
+        ];
       };
       rock4ConfigForX86Build = rock4Config.extendModules {
         modules = [
@@ -103,7 +109,13 @@
             revision = "";
             location = "pins.nix";
           }
-        ];
+        ]
+        ++ nixpkgs.lib.optional (pins ? openssh) {
+          component = "OpenSSH";
+          version = pins.openssh.version;
+          revision = "";
+          location = "pins.nix (version and release hash)";
+        };
 
       nixosConfigurations = {
         IVPC = mkX86System ./hosts/IVPC;

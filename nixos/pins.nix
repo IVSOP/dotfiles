@@ -1,6 +1,11 @@
 # Manual pins. Package definitions and the update reminder read these values.
 # Fixed flake input commits are declared in flake.nix and recorded in flake.lock.
 {
+  # Remove this entry to use the OpenSSH version shipped by nixpkgs.
+  openssh = {
+    version = "10.7p2";
+    hash = "sha256-FvkQB64LlzC6+qLV8uzwheA+gV0sQoPDJbS/uyDRJGA=";
+  };
   codex = {
     version = "0.177.3";
     hashes = {
