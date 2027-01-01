@@ -129,28 +129,6 @@ in
     enableOnBoot = true;
   };
 
-  # Compose creates stack networks; bootstrap only the shared external one.
-  systemd.services.docker-proxy-network = {
-    description = "Ensure the shared Docker proxy network exists";
-    wantedBy = [ "docker.service" ];
-    requires = [ "docker.service" ];
-    after = [ "docker.service" ];
-    partOf = [ "docker.service" ];
-    path = [ config.virtualisation.docker.package ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-    };
-    script = ''
-      if ! docker network inspect proxy >/dev/null 2>&1; then
-        docker network create \
-          --driver bridge \
-          --subnet 172.18.0.0/16 \
-          --gateway 172.18.0.1 \
-          proxy
-      fi
-    '';
-  };
   systemd.tmpfiles.rules = [
     "d /services/traefik/certs 0700 root root -"
   ];
@@ -169,10 +147,25 @@ in
     tables.docker-ingress = {
       family = "inet";
       content = ''
+        # Only the managed Compose bridges use br-sv-*. Do not change
+        # connectivity for unrelated development networks.
+        chain managed_input {
+          type filter hook input priority -10; policy accept;
+          ct state established,related accept
+          iifname "br-sv-*" counter drop
+        }
         chain forward {
           type filter hook forward priority -10; policy accept;
           ct state established,related accept
           iifname { "tailscale0", "lo", "docker0" } accept
+          # No hairpin access via published ports. OIDC clients use
+          # their own private link to Traefik instead of the host IP.
+          iifname "br-sv-*" ct status dnat counter drop
+          # AdGuard resolves tailnet names via MagicDNS.
+          iifname "br-sv-1-0" ip daddr 100.100.100.100 meta l4proto { tcp, udp } th dport 53 accept
+          iifname "br-sv-*" oifname "tailscale0" counter drop
+          iifname "br-sv-*" oifname "${lanInterface}" ip daddr { 10.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16 } counter drop
+          iifname "br-sv-*" oifname "${lanInterface}" ip6 daddr { fc00::/7, fe80::/10 } counter drop
           iifname "br-*" accept
           # AdGuard serves household DNS; the host can use its loopback binding.
           iifname "${lanInterface}" ip saddr ${lanSubnet} ct status dnat tcp dport 53 ct original proto-dst 53 counter accept

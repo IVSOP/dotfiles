@@ -94,22 +94,20 @@ use Tailscale: connect directly to `server:8211` in the game, rather than throug
 the HTTPS proxy. Game port 8211, query port 27015, and the admin API remain
 restricted to Tailscale and local/container traffic.
 
-The x86 server also configures the following Docker infrastructure:
+## Docker application isolation
 
-- `docker-proxy-network.service` ensures the external `proxy` bridge exists at
-  `172.18.0.0/16`, gateway `172.18.0.1`, whenever Docker starts. Existing networks
-  are preserved. Check that this subnet does not overlap the server's LAN/VPN.
-- `/services/traefik/certs` is created with mode `0700`, owned by root.
+Compose creates the DNS links in the AdGuard stack and other shared links in Traefik.
+On a fresh host, start AdGuard first, then Traefik and the remaining stacks.
+Each stack normally uses its Compose default network and a dedicated
+web link for Traefik and the Glance checker. Docker picks the subnets.
+The sleeping Minecraft server has one reserved address for LazyMC.
+Traefik binds its admin listener to the `traefik-admin` alias on its
+own bridge. The host checks it through `http://127.0.0.1:8089`.
 
-Compose still manages the stacks and their private networks. Reference the
-shared network as external:
+Give every managed bridge with outbound access a unique `br-sv-*` name
+for the host, LAN, tailnet and published-port restrictions above.
+AdGuard uses `br-sv-1-0` for its MagicDNS exception. OIDC clients resolve
+Authentik through Traefik on their own web links. The certificate directory
+remains `/services/traefik/certs` with mode 0700, owned by root.
 
-```yaml
-networks:
-  proxy:
-    external: true
-```
-
-For systemd-managed Compose stacks, add `requires` and `after` dependencies on
-`docker-proxy-network.service` so their initial startup waits for the network.
-Traefik and its application/domain/certificate configuration remain in Compose.
+See `~/server/docker/traefik/README.md` for deployment and validation.

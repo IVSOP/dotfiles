@@ -9,10 +9,10 @@
   systemd.services.traefik-recover = lib.mkIf config.services.tailscale.enable {
     description = "Ensure Traefik and Sablier routes are ready after Docker starts";
     wantedBy = [ "docker.service" ];
-    requires = [ "docker-proxy-network.service" ];
+    requires = [ "docker.service" ];
     wants = [ "tailscaled.service" ];
     after = [
-      "docker-proxy-network.service"
+      "docker.service"
       "tailscaled.service"
     ];
     partOf = [ "docker.service" ];

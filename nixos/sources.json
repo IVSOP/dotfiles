@@ -17,47 +17,47 @@
     "file-tree-alternative": {
       "enable": false,
       "hashes": {
-        "main.js": "sha256-I5srmpNwheUli6937duzcxIfT64MrObOHwFaM1v/i5s=",
-        "manifest.json": "sha256-M6NaiNh5ljsMPi92vLWv7GD8xamWL3ddWqhvJvQn36A=",
-        "styles.css": "sha256-qvRA28pZ4ZTohMPp74+SEQH6egIvWgFMS/kbVVb/chE="
+        "main.js": "sha256-b7rG4Yc2HRTqHSWsMxyBTAhiaTc7LOZe+3IRAFVRX3g=",
+        "manifest.json": "sha256-pKaE80nVgq8VZnYWpfK50InWs/YZXNCUK+q4YTPQsLk=",
+        "styles.css": "sha256-u+I6oVVg8dO1lgzvcmue25++lBidMSGBDXwgKPQvRBI="
       },
       "repo": "ozntel/file-tree-alternative",
-      "version": "2.6.5"
+      "version": "2.7.0"
     },
     "obsidian-excalidraw-plugin": {
       "enable": true,
       "hashes": {
-        "main.js": "sha256-vw2krPHzmgfA7cW7yAn5QQJzBN9VFZpI3cLE3V32FE4=",
-        "manifest.json": "sha256-5kXuDo22mGIah/J8e1L35bSXUe4UQG6z3TB6lhB00M4=",
-        "styles.css": "sha256-pMZ1zOS2rDscMkX3n9+bUpIeB07+qzK9HyLqoHhTlpY="
+        "main.js": "sha256-Wfih77mbyWelyWWWmOwaKacxMytXgVhIMDjqwf1yAYw=",
+        "manifest.json": "sha256-hIfaQCJ4O0lLu3lx/3vJcOEpuK0NYPme9jyPPpSCehw=",
+        "styles.css": "sha256-ewr5T7a5nQTW7LrpTOwBY3AjMlThC/F3T488LGlty5A="
       },
       "repo": "zsviczian/obsidian-excalidraw-plugin",
-      "version": "2.30.1"
+      "version": "2.30.2"
     },
     "obsidian-git": {
       "enable": false,
       "hashes": {
-        "main.js": "sha256-lVE0LFn66uO5uZEifly89sPjvI3bj2V2+1TJYDr1fXQ=",
-        "manifest.json": "sha256-XgCpaTu41bjU+PFvhhkv3/gst5+GLbNGFeWdH+K8sGk=",
-        "styles.css": "sha256-DP0tJQzpeyibxXzVjevO70qqjdaacayabWv5sFNi6B0="
+        "main.js": "sha256-UlTrAOA0C8UQQOw12QvbtWsKg40y0Qe9JZyp1qic79c=",
+        "manifest.json": "sha256-eyrRjL134Ze5g+ZDodhQUu2DHmciWYBaZdZG81dI4uM=",
+        "styles.css": "sha256-+6XViRWwNPmhZmLHXr6o7h3xuh1EQa8LAimB1ZgnuzY="
       },
       "repo": "Vinzent03/obsidian-git",
-      "version": "2.44.0"
+      "version": "2.45.0"
     },
     "obsidian-livesync": {
       "enable": true,
       "hashes": {
-        "main.js": "sha256-esSHQg1lTqPPhpGstZ3hJ/HI8ZyoSYE45uM30GA57j8=",
-        "manifest.json": "sha256-El1pnzHLPt9koU/aOtaJ0izkzSEiDw5ptRgfkcEtGzQ=",
-        "styles.css": "sha256-8EoByUpbby/uI1H8BL9b/8BVMCIAPGkwGn1cZJi+ASc="
+        "main.js": "sha256-XGzpZSHjUzcj2lmalZESM405H75ZTHDtqvzA8dV/HDM=",
+        "manifest.json": "sha256-xcKtfwMV6xAS4k9a04P4LCAFqW81eI5Hef3QIXqgdc0=",
+        "styles.css": "sha256-5TgTev25KcguTxaOWh1FFEDhICXa19AfRh1UYXm6HlA="
       },
       "repo": "vrtmrz/obsidian-livesync",
-      "version": "1.0.56"
+      "version": "1.0.59"
     }
   },
   "radxaFirmware": {
     "repo": "radxa-pkg/radxa-firmware",
-    "revision": "11ce94cd3c889c53e7cd681a39cdf6a10bef8daf",
+    "revision": "4f01f252a4cdc6c7a04211ec957a2b3c8678a9ce",
     "files": [
       {
         "directory": "brcm",
