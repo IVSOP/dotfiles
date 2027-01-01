@@ -248,19 +248,20 @@ target=server # ivX13 for laptop; IVPC for desktop
 
 ### SSH keys (all machines)
 
-Restore your private keys into `~/.ssh`, or create a key if none exists:
+Restore this machine's login key or generate a new one with a passphrase.
 
 ```sh
 install -d -m 700 ~/.ssh
-test -f ~/.ssh/id_ed25519 || ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519
-chmod 600 ~/.ssh/id_ed25519
-ssh-add ~/.ssh/id_ed25519
+test -f ~/.ssh/id_mldsa87_p384 || ssh-keygen -t mldsa87-p384 -f ~/.ssh/id_mldsa87_p384
+chmod 600 ~/.ssh/id_mldsa87_p384
 ```
 
-Register `~/.ssh/id_ed25519.pub` with the Git hosts or machines you access.
-For incoming SSH, add the connecting client's public key to
-`~/dotfiles/nixos/trusted-ssh-keys.nix` and run
-`~/dotfiles/nixos/rebuild.sh "$target"`. Its private key stays on the client.
+Add the client's `~/.ssh/id_mldsa87_p384.pub` line to
+`~/dotfiles/nixos/trusted-ssh-keys.nix` and rebuild each destination with
+`~/dotfiles/nixos/rebuild.sh "$target"`.
+
+For GitHub, restore the same shared RSA-4096 key on every machine at
+`~/.ssh/id_github_rsa` with permissions `600`.
 
 ### Tailscale and remote login (all machines)
 
@@ -295,11 +296,11 @@ On laptop/desktop, also start SSH when you want incoming connections:
 sudo systemctl start sshd
 ```
 
-From another device on Tailscale, replace `HOST` with the machine's hostname
-or printed Tailscale IP:
+From another Tailscale device with these dotfiles, replace `HOST` with the
+machine's hostname or Tailscale IP.
 
 ```sh
-ssh -i ~/.ssh/id_ed25519 ivsopi3@HOST
+ssh ivsopi3@HOST
 ```
 
 SSH uses the client key; `sudo` uses your local password. On laptop/desktop,
