@@ -100,10 +100,19 @@
     openFirewall = false;
   };
 
-  # ── Firefox ──────────────────────────────────────────────────────────
+  # ── Browsers ─────────────────────────────────────────────────────────
+  # Offer standalone ML-KEM-1024 and default to HTTPS-only browsing.
+  programs.chromium = {
+    enable = true;
+    extraOpts.PreferSlowKexAlgorithms = "cnsa2";
+    extraOptsRecommended.HttpsOnlyMode = "force_enabled";
+  };
+
   programs.firefox = {
     enable = true;
     policies = {
+      CNSA2KeyAgreementEnabled = true;
+      HttpsOnlyMode = "enabled";
       ExtensionSettings =
         let
           ext = slug: {
