@@ -87,6 +87,24 @@
   programs.ssh.startAgent = true;
   programs.ssh.agentTimeout = "3h";
 
+  # The available hybrid key exchanges still use X25519 or P-256.
+  services.openssh = {
+    hostKeys = [
+      {
+        type = "mldsa87-p384";
+        path = "/etc/ssh/ssh_host_mldsa87_p384_key";
+      }
+    ];
+    settings = {
+      HostKeyAlgorithms = "ssh-mldsa87-p384";
+      PubkeyAcceptedAlgorithms = "ssh-mldsa87-p384";
+      KexAlgorithms = [
+        "ecdh-sha2-nistp384"
+        "ecdh-sha2-nistp521"
+      ];
+    };
+  };
+
   # ── Shell ─────────────────────────────────────────────────────────────
   programs.zsh.enable = true;
 
